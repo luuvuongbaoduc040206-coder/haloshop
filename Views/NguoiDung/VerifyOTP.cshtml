@@ -1,0 +1,11 @@
+@model dynamic
+<div class="container text-center mt-5">
+    <h2>XÁC THỰC OTP</h2>
+    <p>Mã đã gửi đến: <b>@ViewBag.Email</b></p>
+    <form asp-action="VerifyOTP" method="post">
+        <input type="hidden" name="email" value="@ViewBag.Email" />
+        <input type="text" name="otp" placeholder="Nhập 6 số" class="form-control d-inline-block w-25" required />
+        <button type="submit" class="btn btn-success">Xác nhận</button>
+    </form>
+    @if (ViewBag.Error != null) { <p class="text-danger">@ViewBag.Error</p> }
+</div>

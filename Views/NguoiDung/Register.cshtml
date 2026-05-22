@@ -1,0 +1,130 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Đăng ký thành viên";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0 text-uppercase fw-bold">Đăng ký thành viên</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Register" method="post">
+                        @Html.AntiForgeryToken()
+
+                        @* 1. Hiển thị thông báo lỗi tổng hợp từ Server *@
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm">
+                                <i class="fa fa-exclamation-triangle"></i> @ViewBag.Error
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-uppercase"><i class="fa fa-user"></i> Tên đăng nhập</label>
+                            <input asp-for="TenDangNhap" class="form-control form-control-lg fs-6" placeholder="Nhập tên tài khoản..." autocomplete="off" required />
+                            <span asp-validation-for="TenDangNhap" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold small text-uppercase"><i class="fa fa-lock"></i> Mật khẩu</label>
+                                <input asp-for="MatKhau" type="password" class="form-control form-control-lg fs-6" placeholder="******" id="password" required />
+                                <span asp-validation-for="MatKhau" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold small text-uppercase"><i class="fa fa-check-circle"></i> Xác nhận mật khẩu</label>
+                                @* FIX: name="ConfirmPassword" để Controller nhận diện đúng dữ liệu *@
+                                <input type="password" class="form-control form-control-lg fs-6" placeholder="******" id="confirm_password" name="ConfirmPassword" required />
+                                <div id="msg_error" class="small mt-1 fw-bold"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-uppercase"><i class="fa fa-id-card"></i> Họ và tên</label>
+                            <input asp-for="HoTen" class="form-control form-control-lg fs-6" placeholder="Nguyễn Văn A" required />
+                            <span asp-validation-for="HoTen" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-uppercase"><i class="fa fa-envelope"></i> Email xác thực</label>
+                            <input asp-for="Email" type="email" class="form-control form-control-lg fs-6" placeholder="admin@example.com" required />
+                            <small class="text-muted d-block mt-1">Mã OTP sẽ được gửi về email này để xác thực.</small>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold small text-uppercase"><i class="fa fa-phone"></i> Số điện thoại</label>
+                                <input asp-for="SoDienThoai" class="form-control form-control-lg fs-6" placeholder="090..." />
+                                <span asp-validation-for="SoDienThoai" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold small text-uppercase"><i class="fa fa-map-marker"></i> Địa chỉ</label>
+                                <input asp-for="DiaChi" class="form-control form-control-lg fs-6" placeholder="Địa chỉ hiện tại..." />
+                                <span asp-validation-for="DiaChi" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        @* Các trường ẩn để mặc định giá trị cho Model *@
+                        <input type="hidden" asp-for="MaVaiTro" value="2" />
+                        <input type="hidden" asp-for="IsVerified" value="false" />
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm mt-3 py-3 fw-bold" id="btnSubmit">
+                                <i class="fa fa-user-plus"></i> HOÀN TẤT ĐĂNG KÝ
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                @* CHỖ NÀY ĐÃ ĐƯỢC FIX LỖI 404 *@
+                <div class="card-footer text-center bg-light py-3 border-0">
+                    <span class="text-muted small">Đã có tài khoản?</span> 
+                    <a asp-controller="NguoiDung" asp-action="DangNhap" class="text-primary fw-bold text-decoration-none ms-1">Đăng nhập tại đây</a>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="/" class="text-muted small text-decoration-none"><i class="fa fa-arrow-left"></i> Quay lại trang chủ</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        $(document).ready(function () {
+            // Kiểm tra mật khẩu khớp real-time
+            $('#password, #confirm_password').on('keyup', function () {
+                var p = $('#password').val();
+                var cp = $('#confirm_password').val();
+
+                if (p === "" || cp === "") {
+                    $('#msg_error').html('');
+                    return;
+                }
+
+                if (p === cp) {
+                    $('#msg_error').html('<i class="fa fa-check-circle"></i> Mật khẩu hoàn toàn khớp').css('color', '#198754');
+                } else {
+                    $('#msg_error').html('<i class="fa fa-times-circle"></i> Mật khẩu chưa trùng khớp!').css('color', '#dc3545');
+                }
+            });
+
+            // Tự động đóng Alert
+            setTimeout(function() {
+                $(".alert").fadeOut('slow');
+            }, 5000);
+        });
+    </script>
+}

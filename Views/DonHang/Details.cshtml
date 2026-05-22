@@ -1,0 +1,58 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.DonHang
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+<div class="container mt-4">
+    <h1 class="text-info">Chi tiết đơn hàng</h1>
+    <hr />
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0">Đơn hàng mã: #@Model.MaDonHang</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NgayDat)</dt>
+                <dd class="col-sm-9">@Model.NgayDat?.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TrangThai)</dt>
+                <dd class="col-sm-9">
+                    <span class="badge @(Model.TrangThai == "Đã giao" ? "bg-success" : "bg-warning text-dark")">
+                        @Html.DisplayFor(model => model.TrangThai)
+                    </span>
+                </dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TongTien)</dt>
+                <dd class="col-sm-9 text-danger fw-bold">
+                    @Model.TongTien?.ToString("N0") VNĐ
+                </dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.HoTenNguoiNhan)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.HoTenNguoiNhan)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SdtnguoiNhan)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.SdtnguoiNhan)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DiaChiGiaoHang)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.DiaChiGiaoHang)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.GhiChu)</dt>
+                <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.GhiChu) ? "Không có ghi chú" : Model.GhiChu)</dd>
+
+                <dt class="col-sm-3">Tài khoản đặt hàng</dt>
+                <dd class="col-sm-9">
+                    @* SỬA LỖI CS8602: Thêm dấu ! và hiển thị HoTen *@
+                    <strong>@Model.MaNguoiDungNavigation!.HoTen</strong> (ID: @Model.MaNguoiDungNavigation!.MaNguoiDung)
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light text-end">
+            <a asp-action="Edit" asp-route-id="@Model?.MaDonHang" class="btn btn-warning shadow-sm">
+                <i class="fa fa-edit"></i> Chỉnh sửa
+            </a>
+            <a asp-action="Index" class="btn btn-secondary shadow-sm">Quay lại danh sách</a>
+        </div>
+    </div>
+</div>

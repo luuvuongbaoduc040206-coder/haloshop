@@ -1,0 +1,25 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.DonHang
+
+<div class="container my-5 text-center">
+    <div class="card shadow-lg p-5 border-0">
+        <i class="fa-solid fa-circle-check fa-5x text-success mb-3"></i>
+        <h2 class="fw-bold text-dark">ĐẶT HÀNG THÀNH CÔNG!</h2>
+        <p class="text-muted">Mã đơn hàng của brother: <strong>#@Model.MaDonHang</strong></p>
+        
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-6 text-start bg-light p-4 rounded">
+                <h5 class="fw-bold border-bottom pb-2">Thông tin giao hàng</h5>
+                <p><strong>Người nhận:</strong> @Model.HoTenNguoiNhan</p>
+                <p><strong>Số điện thoại:</strong> @Model.SdtnguoiNhan</p>
+                <p><strong>Địa chỉ:</strong> @Model.DiaChiGiaoHang</p>
+                <p><strong>Hình thức:</strong> <span class="badge bg-success">@Model.HinhThucThanhToan</span></p>
+                <p><strong>Tổng tiền:</strong> <span class="text-danger fw-bold">@Model.TongTien?.ToString("N0") đ</span></p>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary px-4">Tiếp tục mua sắm</a>
+            <a asp-action="LichSuDonHang" class="btn btn-outline-secondary px-4">Xem lịch sử đơn</a>
+        </div>
+    </div>
+</div>

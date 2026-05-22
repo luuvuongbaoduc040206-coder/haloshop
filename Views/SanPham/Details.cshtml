@@ -1,0 +1,321 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.SanPham
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Chi tiết - " + (Model?.TenSanPham ?? "Sản phẩm");
+    var isLoggedIn = HttpContextAccessor.HttpContext?.Session?.GetString("TenDangNhap") != null;
+    
+    string moTaRaw = !string.IsNullOrWhiteSpace(Model?.MoTa) ? Model.MoTa : (Model?.MoTaFull ?? "");
+    string danhGiaText = "Đánh giá: Phiên bản hoàn thiện nhất, cực kỳ kinh tế cho game thủ Switch!";
+    string moTaDaXuLy = moTaRaw.Replace(danhGiaText, $"<span class='text-black-custom'>{danhGiaText}</span>");
+}
+
+@if (Model != null)
+{
+    <div class="container mt-4 mb-5 pb-5">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb p-3 rounded-pill shadow-sm border px-4" style="background: rgba(255,255,255,0.05);">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none text-light"><i class="fa-solid fa-house me-1"></i>Trang chủ</a></li>
+                <li class="breadcrumb-item active fw-bold text-primary" aria-current="page">@Model.TenSanPham</li>
+            </ol>
+        </nav>
+
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="product-gallery p-4 text-center">
+                        <img src="~/images/@(string.IsNullOrEmpty(Model.HinhAnh) ? "no-image.jpg" : Model.HinhAnh)" 
+                             class="img-fluid rounded-4 main-product-img" alt="@Model.TenSanPham" onerror="this.src='/images/no-image.jpg'">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 h-100">
+                    <div class="product-header mb-4">
+                        <span class="badge bg-primary text-white px-3 py-2 rounded-pill mb-2">Mã SP: #HALO-@Model.MaSanPham</span>
+                        <h1 class="fw-bold text-white mt-2 display-6">@Model.TenSanPham</h1>
+                        <div class="d-flex align-items-center mb-3">
+                            @if (ViewBag.TongBinhLuan > 0)
+                            {
+                                <div class="me-3">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <i class="fa-solid fa-star @(i <= Math.Round((double)ViewBag.AvgSao) ? "text-warning" : "text-secondary")"></i>
+                                    }
+                                </div>
+                                <span class="text-white fw-bold fs-5">@ViewBag.AvgSao / 5</span>
+                                <span class="text-white-50 ms-2">(@ViewBag.TongBinhLuan đánh giá)</span>
+                            }
+                            else
+                            {
+                                <span class="text-white-50 fst-italic"><i class="fa-solid fa-star text-secondary me-1"></i>Chưa có đánh giá nào</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="price-section p-4 rounded-4 mb-4" style="background: rgba(0,0,0,0.3); border-left: 5px solid #6366f1;">
+                        @if (Model.GiaGiam > 0 && Model.GiaGiam < Model.Gia)
+                        {
+                            <h2 class="text-warning fw-bold display-5 mb-0">
+                                @string.Format("{0:0,0}", Model.GiaGiam) <small class="fs-4">₫</small>
+                            </h2>
+                            <span class="text-decoration-line-through text-secondary fs-4">@string.Format("{0:0,0}", Model.Gia) ₫</span>
+                            <span class="badge bg-danger ms-2">SALE</span>
+                        }
+                        else
+                        {
+                            <h2 class="text-warning fw-bold display-5 mb-0">
+                                @string.Format("{0:0,0}", Model.Gia) <small class="fs-4">₫</small>
+                            </h2>
+                        }
+                    </div>
+                    <div class="action-buttons d-grid gap-3">
+                        @if (Model.SoLuongTon > 0)
+                        {
+                            @if (isLoggedIn)
+                            {
+                                <a asp-controller="GioHang" asp-action="AddToCart" asp-route-id="@Model.MaSanPham" 
+                                   class="btn btn-primary btn-lg py-3 rounded-pill fw-bold shadow hover-up border-0" style="background: linear-gradient(90deg, #6366f1, #a855f7);">
+                                    <i class="fa-solid fa-cart-shopping me-2"></i> THÊM VÀO GIỎ HÀNG
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="login-prompt-box">
+                                    <span class="fw-bold"><i class="fa-solid fa-circle-exclamation me-2"></i>Bạn cần đăng nhập để mua hàng!</span>
+                                    <a asp-controller="NguoiDung" asp-action="DangNhap" class="btn btn-warning btn-sm rounded-pill px-4 fw-bold">Đăng nhập</a>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary btn-lg py-3 rounded-pill fw-bold" disabled><i class="fa-solid fa-circle-xmark me-2"></i> TẠM HẾT HÀNG</button>
+                        }
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light py-2 rounded-pill"><i class="fa-solid fa-arrow-left me-2"></i>Quay lại trang chủ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            @* CỘT TRÁI (8 PHẦN): MÔ TẢ & BÌNH LUẬN *@
+            <div class="col-lg-8">
+                @* KHỐI MÔ TẢ *@
+                <div class="card border-0 shadow-lg rounded-4 p-4 mb-4">
+                    <h4 class="fw-bold mb-4 text-white border-bottom pb-2 border-primary">
+                        <i class="fa-solid fa-file-lines me-2"></i>Mô tả sản phẩm
+                    </h4>
+                    <div class="description-content text-white">
+                        @if (!string.IsNullOrWhiteSpace(moTaDaXuLy) && moTaDaXuLy != "Đang cập nhật nội dung...") { @Html.Raw(moTaDaXuLy) }
+                        else { <p class="text-white-50 fst-italic">Nội dung đang được cập nhật...</p> }
+                    </div>
+                </div>
+
+                @* KHỐI BÌNH LUẬN - NẰM GỌN TRONG COL-8 *@
+                <div class="review-section">
+                    <div class="card border-0 shadow-lg rounded-4 p-4">
+                        <h4 class="text-highlight mb-4"><i class="fa-solid fa-comments me-2 text-warning"></i>CỘNG ĐỒNG ĐÁNH GIÁ</h4>
+
+                        @* FORM GỬI BÌNH LUẬN *@
+                        <div class="card p-4 mb-4 shadow-sm border-0" style="background: rgba(255, 255, 255, 0.03) !important;">
+                            <h6 class="text-white mb-3">Viết đánh giá của bạn</h6>
+                            <form asp-controller="BinhLuan" asp-action="GuiBinhLuan" method="post">
+                                <input type="hidden" name="MaSanPham" value="@Model.MaSanPham" />
+                                
+                                <div class="mb-3">
+                                    <label class="text-white-50 small d-block mb-2">Đánh giá của bạn:</label>
+                                    <select name="SoSao" class="form-select bg-dark text-white border-secondary w-auto">
+                                        <option value="5">⭐⭐⭐⭐⭐ (Tuyệt vời)</option>
+                                        <option value="4">⭐⭐⭐⭐ (Rất tốt)</option>
+                                        <option value="3">⭐⭐⭐ (Bình thường)</option>
+                                        <option value="2">⭐⭐ (Tệ)</option>
+                                        <option value="1">⭐ (Rất tệ)</option>
+                                    </select>
+                                </div>
+
+                                <textarea name="NoiDung" class="form-control mb-3 bg-transparent text-white border-secondary" 
+                                          rows="3" placeholder="Chia sẻ cảm nhận của bạn về game này..." required></textarea>
+                                
+                                <div class="text-end">
+                                    <button type="submit" class="btn btn-warning fw-bold px-4 hover-up">GỬI ĐÁNH GIÁ</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        @* DANH SÁCH BÌNH LUẬN *@
+                        <div class="review-list">
+                            @if (Model.BinhLuans != null && Model.BinhLuans.Any())
+                            {
+                                @foreach (var bl in Model.BinhLuans.Where(x => x.TrangThai == true).OrderByDescending(x => x.NgayGui))
+                                {
+                                    <div class="review-item p-3 mb-3 border-bottom border-secondary border-opacity-25 shadow-sm rounded-3">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <div>
+                                                <strong class="text-white">
+                                                    <i class="fa-solid fa-user-circle me-1 text-info"></i>
+                                                    @(bl.MaNguoiDungNavigation != null && !string.IsNullOrEmpty(bl.MaNguoiDungNavigation.TenDangNhap) 
+                                                        ? bl.MaNguoiDungNavigation.TenDangNhap 
+                                                        : "Khách hàng")
+                                                </strong>
+                                                <div class="mt-1">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        <i class="fa-solid fa-star @(i <= bl.SoSao ? "text-warning" : "text-secondary")" style="font-size: 0.75rem;"></i>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <small class="text-white-50">@(bl.NgayGui?.ToString("dd/MM/yyyy HH:mm"))</small>
+                                        </div>
+                                        <p class="text-white-50 mb-2 ms-4">@bl.NoiDung</p>
+
+                                        @if (!string.IsNullOrEmpty(bl.TraLoi))
+                                        {
+                                            <div class="admin-reply ms-4 p-3 rounded-3 mt-2" style="background: rgba(13, 202, 240, 0.05); border-left: 3px solid #0dcaf0;">
+                                                <strong class="text-info d-block mb-1 small text-uppercase">Phản hồi từ Halo Shop:</strong>
+                                                <p class="text-white-50 mb-0 small">@bl.TraLoi</p>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <p class="text-white-50 fst-italic ms-3">Chưa có bình luận nào cho sản phẩm này.</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div> @* KẾT THÚC CỘT 8 *@
+
+            @* CỘT PHẢI (4 PHẦN): THÔNG SỐ *@
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-lg rounded-4 p-4 h-100 text-white">
+                    <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-gears me-2"></i>Thông số kỹ thuật</h5>
+                    <div class="spec-list">
+                        <div class="spec-item d-flex justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+                            <span class="text-white-50"><i class="fa-solid fa-box-open me-2"></i>Trạng thái:</span>
+                            <span class="fw-bold @(Model.SoLuongTon > 0 ? "text-success" : "text-danger")">
+                                @(Model.SoLuongTon > 0 ? "Còn hàng" : "Hết hàng")
+                            </span>
+                        </div>
+                        <div class="spec-item d-flex justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+                            <span class="text-white-50"><i class="fa-solid fa-truck-fast me-2"></i>Giao hàng:</span>
+                            <span class="text-white">Toàn quốc (2-3 ngày)</span>
+                        </div>
+                        <div class="spec-item d-flex justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+                            <span class="text-white-50"><i class="fa-solid fa-shield-halved me-2"></i>Bảo hành:</span>
+                            <span class="text-white">12 tháng chính hãng</span>
+                        </div>
+                        <div class="spec-item d-flex justify-content-between mb-3">
+                            <span class="text-white-50"><i class="fa-solid fa-rotate me-2"></i>Đổi trả:</span>
+                            <span class="text-white">7 ngày nếu có lỗi</span>
+                        </div>
+                    </div>
+                    <div class="promo-box mt-4 p-3 rounded-3" style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3);">
+                        <p class="small mb-0 text-info"><i class="fa-solid fa-gift me-2"></i> Sticker Halo Shop!</p>
+                    </div>
+                </div>
+            </div> @* KẾT THÚC CỘT 4 *@
+        </div> @* KẾT THÚC ROW *@
+    </div>
+}
+
+<style>
+    body { background-color: #050505 !important; color: #ffffff !important; }
+    .card { background: rgba(30, 41, 59, 0.5) !important; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05) !important; }
+    
+    /* Login Prompt Box - Style riêng không dùng alert mặc định */
+    .login-prompt-box {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border-left: 4px solid #facc15 !important;
+        padding: 15px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        border-radius: 10px !important;
+        color: #fff !important;
+    }
+    
+    /* --- PHẦN MÔ TẢ SẢN PHẨM --- */
+/* --- HỆ THỐNG MÀU GAMING TỔNG QUÁT --- */
+.gaming-description {
+    color: #e2e8f0 !important;
+}
+
+/* Màu vàng Gold cho các tiêu đề và icon quan trọng */
+.text-highlight {
+    color: #facc15 !important;
+}
+
+/* Nội dung chữ thông thường */
+.content-text {
+    color: #cbd5e1 !important;
+    font-size: 0.95rem;
+}
+
+/* Hộp thông báo đầu trang */
+.alert-gaming {
+    background: rgba(59, 130, 246, 0.1) !important; /* Xanh mờ kiểu công nghệ */
+    border-left: 4px solid #3b82f6;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+/* Bảng thông số kỹ thuật */
+.table-gaming {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    margin-top: 15px;
+}
+.table-header {
+    background-color: rgba(250, 204, 21, 0.2) !important;
+    color: #facc15 !important;
+}
+.table-gaming td {
+    padding: 8px !important;
+    background: transparent !important;
+}
+
+/* VÔ HIỆU HÓA các class gây lỗi màu của Bootstrap trong SQL */
+.gaming-description .text-dark, 
+.gaming-description .bg-light,
+.gaming-description .alert-primary {
+    color: inherit !important;
+    background-color: transparent !important;
+    border: none !important;
+}
+/* --- HIỆU ỨNG ẢNH --- */
+.main-product-img { 
+    max-height: 450px; 
+    object-fit: contain; 
+    transition: 0.5s; 
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+.main-product-img:hover { 
+    transform: scale(1.05); /* Phóng to nhẹ khi di chuột vào */
+}
+
+.hover-up:hover { 
+    transform: translateY(-5px); 
+    transition: 0.3s; 
+}
+
+/* --- STYLE BỔ SUNG CHO PHẦN THÔNG SỐ (Để bớt trống trải) --- */
+.spec-item {
+    transition: all 0.3s;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.spec-item:hover {
+    background: rgba(255,255,255,0.05); /* Di chuột vào dòng thông số sẽ sáng lên */
+}
+/* Màu cho sao và bình luận */
+.text-warning { color: #facc15 !important; }
+.text-secondary { color: #4b5563 !important; }
+.admin-reply { transition: all 0.3s ease; }
+.review-item:hover { background: rgba(255,255,255,0.02); }
+</style>

@@ -1,0 +1,18 @@
+@model IEnumerable<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.ThongBao>
+
+<div class="container mt-4">
+    <h2>Thông báo của tôi</h2>
+    <hr />
+    @if (!Model.Any()) {
+        <p>Không có thông báo mới.</p>
+    } else {
+        <div class="list-group">
+            @foreach (var item in Model) {
+                <div class="list-group-item @(item.IsRead == true ? "" : "list-group-item-info")">
+                    <p class="mb-1">@item.NoiDung</p>
+                    <small class="text-muted">@item.NgayTao?.ToString("dd/MM/yyyy HH:mm")</small>
+                </div>
+            }
+        </div>
+    }
+</div>

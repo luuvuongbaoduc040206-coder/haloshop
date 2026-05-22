@@ -1,0 +1,43 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Sửa thông tin khách hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="card shadow border-0 rounded-3">
+        <div class="card-header bg-dark text-white py-3">
+            <h5 class="mb-0"><i class="fa-solid fa-user-pen me-2"></i>Chỉnh sửa khách hàng: @Model.HoTen</h5>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="SuaNguoiDung" method="post">
+                <input type="hidden" asp-for="MaNguoiDung" />
+                
+                <div class="mb-3">
+                    <label class="fw-bold">Họ tên</label>
+                    <input asp-for="HoTen" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold">Email</label>
+                    <input asp-for="Email" class="form-control" readonly /> </div>
+                <div class="mb-3">
+                    <label class="fw-bold">Số điện thoại</label>
+                    <input asp-for="SoDienThoai" class="form-control" />
+                </div>
+                <div class="mb-3 form-check form-switch">
+                    <input type="checkbox" name="IsVerified" value="true" class="form-check-input" 
+                        id="flexSwitchCheckChecked" @(Model.IsVerified == true ? "checked" : "")>
+                    
+                    <input type="hidden" name="IsVerified" value="false" />
+                    
+                    <label class="form-check-label fw-bold" for="flexSwitchCheckChecked">Đã xác thực tài khoản</label>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary px-4"><i class="fa-solid fa-floppy-disk me-2"></i>Lưu thay đổi</button>
+                    <a asp-action="KhachHang" class="btn btn-secondary px-4">Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

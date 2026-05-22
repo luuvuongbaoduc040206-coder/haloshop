@@ -1,0 +1,48 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.ChiTietDonHang
+
+@{
+    ViewData["Title"] = "Chi tiết mục đơn hàng";
+}
+
+<div class="container mt-4">
+    <h1 class="text-info">Chi tiết mục đơn hàng</h1>
+    <hr />
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0">Mã chi tiết: #@Model.MaChiTiet</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Mã đơn hàng</dt>
+                <dd class="col-sm-9">
+                    @* Sửa lỗi CS8602 bằng dấu ! *@
+                    <span class="badge bg-primary">#@Model.MaDonHangNavigation!.MaDonHang</span>
+                </dd>
+
+                <dt class="col-sm-3">Sản phẩm</dt>
+                <dd class="col-sm-9">
+                    @* Hiển thị Tên sản phẩm thay vì chỉ hiện mã số *@
+                    <strong>@Model.MaSanPhamNavigation!.TenSanPham</strong>
+                </dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SoLuong)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.SoLuong)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DonGia)</dt>
+                <dd class="col-sm-9">@Model.DonGia?.ToString("N0") VNĐ</dd>
+
+                <dt class="col-sm-3 text-danger fw-bold">Thành tiền</dt>
+                <dd class="col-sm-9 text-danger fw-bold">
+                    @((Model.SoLuong * Model.DonGia)?.ToString("N0")) VNĐ
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light">
+            <a asp-action="Edit" asp-route-id="@Model?.MaChiTiet" class="btn btn-warning shadow-sm">
+                <i class="fa fa-edit"></i> Chỉnh sửa
+            </a>
+            <a asp-action="Index" class="btn btn-secondary shadow-sm ms-2">Quay lại danh sách</a>
+        </div>
+    </div>
+</div>

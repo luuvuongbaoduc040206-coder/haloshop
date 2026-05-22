@@ -1,0 +1,48 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.DonHang
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng #" + Model.MaDonHang;
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="card shadow border-0 p-4">
+        <h4 class="fw-bold mb-4">Chi tiết đơn hàng #@Model.MaDonHang</h4>
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Khách hàng:</strong> @Model.MaNguoiDungNavigation?.HoTen</p>
+                <p><strong>Ngày đặt:</strong> @Model.NgayDat?.ToString("dd/MM/yyyy HH:mm")</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p><strong>Trạng thái:</strong> <span class="badge bg-info">@Model.TrangThai</span></p>
+            </div>
+        </div>
+
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ct in Model.ChiTietDonHangs)
+                {
+                    <tr>
+                        <td>@ct.MaSanPhamNavigation?.TenSanPham</td>
+                        <td>@ct.SoLuong</td>
+                        <td>@ct.DonGia?.ToString("N0") đ</td>
+                        <td>@((ct.SoLuong * ct.DonGia)?.ToString("N0")) đ</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="text-end fw-bold fs-5">Tổng tiền: @Model.TongTien?.ToString("N0") đ</div>
+        
+        <div class="mt-4">
+            <a asp-action="DonHang" class="btn btn-secondary">Quay lại danh sách</a>
+        </div>
+    </div>
+</div>

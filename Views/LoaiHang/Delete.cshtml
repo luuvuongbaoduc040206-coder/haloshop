@@ -1,0 +1,60 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.LoaiHang
+
+@{
+    ViewData["Title"] = "Xóa loại hàng";
+}
+
+<div class="container mt-4">
+    <h1 class="text-danger">Xác nhận xóa</h1>
+
+    <div class="alert alert-danger shadow-sm">
+        <h4 class="alert-heading"><i class="fa fa-warning"></i> Cảnh báo!</h4>
+        <p>Bạn có chắc chắn muốn xóa loại hàng <strong>@Model.TenLoai</strong> không? Lưu ý: Việc xóa loại hàng cha có thể ảnh hưởng đến các loại hàng con thuộc về nó.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Thông tin chi tiết loại hàng</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.TenLoai)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.TenLoai)
+                </dd>
+
+                <dt class="col-sm-3">
+                    Thuộc danh mục cha
+                </dt>
+                <dd class="col-sm-9">
+                    @if (Model.MaLoaiChaNavigation != null)
+                    {
+                        @* SỬA LỖI CS8602: Thêm dấu ! và hiện tên loại cha *@
+                        <span class="badge bg-secondary">
+                            @Model.MaLoaiChaNavigation!.TenLoai
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Không có (Danh mục gốc)</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light">
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="MaLoai" />
+                <button type="submit" class="btn btn-danger px-4">
+                    <i class="fa fa-trash"></i> Xác nhận xóa
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 ms-2">Hủy bỏ</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+}

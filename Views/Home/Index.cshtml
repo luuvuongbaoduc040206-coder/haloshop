@@ -1,0 +1,156 @@
+﻿@model IEnumerable<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Cửa hàng Halo Game";
+}
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+<style>
+    :root {
+        --primary-color: #6366f1;
+        --secondary-color: #a855f7;
+    }
+
+    /* --- VỊ TRÍ MODEL 3D GÓC TRÁI --- */
+    .custom-model-container {
+        position: absolute;
+        top: 80px; 
+        left: 20px;
+        width: 300px;
+        height: 300px;
+        z-index: 10;
+        pointer-events: auto;
+    }
+    .custom-model-container model-viewer { width: 100%; height: 100%; outline: none; --poster-color: transparent; cursor: grab; }
+
+    /* --- STYLE BANNER (ĐÃ SỬA: CONTAIN ĐỂ KHÔNG BỊ CẮT) --- */
+    .carousel-inner { border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); background: #000; }
+    .carousel-item img { height: 400px; object-fit: contain; width: 100%; }
+
+    /* --- CÁC STYLE CŨ CỦA BROTHER (GIỮ NGUYÊN) --- */
+    .intro-section { position: relative; height: 100vh; width: 100%; overflow: hidden; background: #000; margin-top: -70px; }
+    .bg-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.5; }
+    .intro-overlay { position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,0,0,0) 20%, rgba(0,0,0,0.8) 100%); z-index: 2; }
+    .intro-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .btn-explore { background: transparent; border: 2px solid var(--primary-color); color: white; padding: 12px 40px; border-radius: 50px; font-weight: bold; transition: 0.3s; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; box-shadow: 0 0 15px rgba(99, 102, 241, 0.3); }
+    .btn-explore:hover { background: var(--primary-color); box-shadow: 0 0 30px var(--primary-color); color: white; transform: translateY(-3px); }
+    .gaming-card { background: rgba(30, 41, 59, 0.5) !important; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 20px !important; transition: all 0.3s ease; transform-style: preserve-3d; }
+    .gaming-card:hover { border-color: var(--primary-color) !important; box-shadow: 0 0 30px rgba(99, 102, 241, 0.3) !important; transform: translateY(-5px); }
+    .product-img-container { height: 220px; background: rgba(255, 255, 255, 0.03); border-radius: 15px; display: flex; align-items: center; justify-content: center; padding: 15px; transform: translateZ(20px); }
+    .product-img { max-height: 100%; object-fit: contain; transition: 0.5s ease; }
+    .product-card-link:hover .product-img { transform: scale(1.1) rotate(3deg); }
+    .product-title { color: #f8fafc !important; height: 45px; overflow: hidden; font-weight: 700; transition: 0.3s; }
+    .gaming-card:hover .product-title { color: var(--primary-color) !important; }
+    .price-neon { color: #facc15; text-shadow: 0 0 10px rgba(250, 204, 21, 0.4); font-weight: 800; font-size: 1.25rem; }
+    .btn-gaming { background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); border: none; color: white; border-radius: 12px; padding: 10px; font-weight: 700; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-gaming:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(99, 102, 241, 0.6); color: white; }
+    .view-detail-hint { font-size: 0.8rem; color: var(--primary-color); opacity: 0; transition: 0.3s; transform: translateY(10px); }
+    .product-card-link:hover .view-detail-hint { opacity: 1; transform: translateY(0); }
+    html { scroll-behavior: smooth; }
+</style>
+
+<section class="intro-section">
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="/videos/intro_bg.mp4" type="video/mp4">
+    </video>
+    <div class="intro-overlay"></div>
+
+    <div class="custom-model-container">
+        <model-viewer src="/models/dualsense.glb" alt="PS5" shadow-intensity="1.5" auto-rotate camera-controls interaction-prompt="none" exposure="1.2" environment-image="neutral" touch-action="none"></model-viewer>
+    </div>
+
+    <div class="intro-content text-center">
+        <h1 class="display-1 fw-bold text-white mb-0" style="letter-spacing: 8px;">HALO GAME</h1>
+        <p class="text-light fs-5 mb-4 opacity-75" style="letter-spacing: 3px;">EXPERIENCE THE NEXT GEN</p>
+        <a href="#main-store" class="btn btn-explore">Khám phá cửa hàng <i class="fa-solid fa-chevron-down ms-2"></i></a>
+    </div>
+</section>
+
+<div class="container mt-5">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active"><img src="/images/banner_ps5.jpg" alt="PS5"></div>
+            <div class="carousel-item"><img src="/images/banner_nintendo.jpg" alt="Nintendo"></div>
+            <div class="carousel-item"><img src="/images/banner_wukong.jpg" alt="Black Myth Wukong"></div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        new bootstrap.Carousel(document.querySelector('#heroCarousel'), { interval: 1500, ride: 'carousel' });
+    });
+</script>
+
+<div id="main-store" class="container mt-5">
+    <h2 class="text-center fw-bold mb-5 text-white" style="text-transform: uppercase;">Sản Phẩm Nổi Bật</h2>
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 gaming-card shadow-lg">
+                    <a asp-action="Details" asp-controller="SanPham" asp-route-id="@item.MaSanPham" class="text-decoration-none d-flex flex-column h-100 product-card-link p-3">
+                        <div class="product-img-container">
+                            <img src="/images/@(string.IsNullOrEmpty(item.HinhAnh) ? "no-image.jpg" : item.HinhAnh)" class="product-img" alt="@item.TenSanPham" onerror="this.src='/images/no-image.jpg'">
+                        </div>
+                        <div class="card-body text-center flex-grow-1 d-flex flex-column justify-content-between pt-3 px-0">
+                            <div>
+                                <div class="mb-2">
+                                    @if (item.SoLuongTon == 0)
+                                    {
+                                        <span class="badge" style="background: rgba(239, 68, 68, 0.2); color: #f87171; font-size: 0.7rem;">HẾT HÀNG</span>
+                                    }
+                                    else if (item.SoLuongTon <= 10)
+                                    {
+                                        <span class="badge" style="background: rgba(251, 191, 36, 0.2); color: #fbbf24; font-size: 0.7rem;">CÒN ÍT (@item.SoLuongTon)</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge" style="background: rgba(34, 197, 94, 0.2); color: #4ade80; font-size: 0.7rem;">CÒN HÀNG</span>
+                                    }
+                                </div>
+                                <h6 class="product-title mb-2">@item.TenSanPham</h6>
+                                <div class="price-neon mb-0">
+                                    @if (item.GiaGiam.HasValue && item.GiaGiam > 0 && item.GiaGiam < item.Gia)
+                                    {
+                                        <span style="text-decoration: line-through; color: #94a3b8; font-size: 0.9rem; font-weight: normal; margin-right: 8px;">
+                                            @string.Format("{0:0,0}", item.Gia)đ
+                                        </span>
+                                        
+                                        <span class="text-danger fw-bold">
+                                            @string.Format("{0:0,0}", item.GiaGiam)đ
+                                        </span>
+                                        
+                                        <span class="badge bg-danger ms-1" style="font-size: 0.65rem;">SALE</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@string.Format("{0:0,0}", item.Gia)đ</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="view-detail-hint mt-2"><i class="fa-solid fa-circle-plus"></i> CLICK XEM CHI TIẾT</div>
+                        </div>
+                    </a>
+                    <div class="card-footer bg-transparent border-0 pb-4 pt-0 px-3">
+                    <div class="d-grid">
+                        @if (item.SoLuongTon > 0)
+                        {
+                            <button class="btn btn-primary btn-add-to-cart" data-id="@item.MaSanPham">
+                                MUA NGAY
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary disabled" disabled>HẾT HÀNG</button>
+                        }
+                    </div>
+                </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

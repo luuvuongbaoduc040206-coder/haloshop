@@ -1,0 +1,63 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Xác thực cập nhật hồ sơ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-lg rounded-3">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Xác Thực OTP</h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <img src="https://cdn-icons-png.flaticon.com/512/5192/5192256.png" alt="OTP Icon" style="width: 80px;" class="mb-3">
+                        <p class="text-muted">
+                            Hệ thống đã gửi một mã xác thực đến Email của bạn.<br />
+                            Vui lòng nhập mã để hoàn tất việc cập nhật hồ sơ.
+                        </p>
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i> @ViewBag.Error
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form asp-action="VerifyUpdateProfileOTP" method="post">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="otp" class="form-control text-center fw-bold fs-4" 
+                                   id="otpInput" placeholder="123456" required maxlength="6" 
+                                   style="letter-spacing: 10px;">
+                            <label for="otpInput">Nhập mã OTP (6 số)</label>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                <i class="fas fa-check-circle me-1"></i> Xác Nhận Cập Nhật
+                            </button>
+                            <a asp-action="Profile" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i> Quay lại
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center py-3">
+                    <small class="text-muted">Không nhận được mã? Kiểm tra trong hòm thư Rác (Spam).</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Tự động focus vào ô nhập OTP khi load trang
+        document.getElementById('otpInput').focus();
+    </script>
+}

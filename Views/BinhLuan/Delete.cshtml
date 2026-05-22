@@ -1,0 +1,50 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.BinhLuan
+
+@{
+    ViewData["Title"] = "Xóa bình luận";
+}
+
+<div class="container mt-4">
+    <h1 class="text-danger">Xác nhận xóa</h1>
+
+    <div class="alert alert-danger shadow-sm">
+        <h4><i class="fa fa-exclamation-triangle"></i> Bạn có chắc chắn muốn xóa bình luận này?</h4>
+        <p>Hành động này sẽ gỡ bỏ bình luận vĩnh viễn khỏi hệ thống và không thể khôi phục lại.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NoiDung)</dt>
+                <dd class="col-sm-9">"@Html.DisplayFor(model => model.NoiDung)"</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NgayGui)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.NgayGui)</dd>
+
+                <dt class="col-sm-3">Đánh giá</dt>
+                <dd class="col-sm-9">@Model.SoSao ⭐</dd>
+
+                <dt class="col-sm-3">Người gửi</dt>
+                <dd class="col-sm-9">
+                    @* SỬA LỖI CS8602: Thêm dấu ! và hiện tên người dùng *@
+                    @Html.DisplayFor(model => model.MaNguoiDungNavigation!.HoTen)
+                </dd>
+
+                <dt class="col-sm-3">Sản phẩm</dt>
+                <dd class="col-sm-9">
+                    @* SỬA LỖI CS8602: Thêm dấu ! và hiện tên sản phẩm *@
+                    @Html.DisplayFor(model => model.MaSanPhamNavigation!.TenSanPham)
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light">
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="MaBinhLuan" />
+                <button type="submit" class="btn btn-danger px-4">
+                    <i class="fa fa-trash"></i> Xác nhận xóa ngay
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 ms-2">Hủy bỏ</a>
+            </form>
+        </div>
+    </div>
+</div>

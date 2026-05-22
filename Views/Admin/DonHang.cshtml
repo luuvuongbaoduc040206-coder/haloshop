@@ -1,0 +1,85 @@
+@model IEnumerable<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.DonHang>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow border-0 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold text-dark mb-0"><i class="fa-solid fa-receipt me-2 text-primary"></i>Danh sách đơn hàng</h4>
+        <span class="badge bg-primary px-3 py-2">Tổng: @Model.Count() đơn</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr class="text-secondary">
+                    <th>Mã ĐH</th>
+                    <th>Ngày đặt</th>
+                    <th>Khách hàng</th>
+                    <th class="text-end">Tổng tiền</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th class="text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <tr>
+                <td class="fw-bold text-primary">#@item.MaDonHang</td>
+                <td>@item.NgayDat?.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    <div class="fw-bold">@item.MaNguoiDungNavigation?.HoTen</div>
+                    <small class="text-muted">@item.MaNguoiDungNavigation?.Email</small>
+                </td>
+                <td class="text-end fw-bold text-danger">
+                    @(item.TongTien?.ToString("N0") ?? "0") đ
+                </td>
+                <td class="text-center">
+                    @{
+                        var badgeClass = item.TrangThai == "Đã giao" ? "bg-success" : 
+                                         item.TrangThai == "Đang xử lý" ? "bg-warning text-dark" : "bg-info text-dark";
+                    }
+                    <span class="badge @badgeClass">@item.TrangThai</span>
+                </td>
+                <td class="text-center">
+                    <div class="btn-group" role="group">
+                        @* Nút Xem chi tiết *@
+                        <a asp-action="ChiTietDonHang" asp-route-id="@item.MaDonHang" class="btn btn-sm btn-outline-info" title="Xem chi tiết">
+                            <i class="fa-solid fa-eye"></i>
+                        </a>
+                        
+                        @* Nút Sửa trạng thái *@
+                        <a asp-action="SuaDonHang" asp-route-id="@item.MaDonHang" class="btn btn-sm btn-outline-warning" title="Cập nhật trạng thái">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+
+                        @* Nút Xóa đơn hàng *@
+                        <form asp-action="XoaDonHang" asp-route-id="@item.MaDonHang" method="post" 
+                            style="display:inline;" 
+                            onsubmit="return confirm('Brother có chắc muốn xóa đơn hàng #@item.MaDonHang này không?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Xóa đơn hàng">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="6" class="text-center py-5 text-muted">
+                <i class="fa-solid fa-box-open fa-3x mb-3 d-block opacity-25"></i>
+                Chưa có đơn hàng nào trong hệ thống
+            </td>
+        </tr>
+    }
+</tbody>
+        </table>
+    </div>
+</div>

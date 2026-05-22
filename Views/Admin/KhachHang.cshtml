@@ -1,0 +1,107 @@
+@model IEnumerable<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.NguoiDung>
+
+@{
+    ViewData["Title"] = "Quản lý khách hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+<div class="card shadow border-0 rounded-3">
+    <div class="card-header bg-dark py-3 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold text-white mb-0">
+            <i class="fa-solid fa-users-gear me-2 text-info"></i>Hệ thống Quản lý Khách hàng
+        </h5>
+        <span class="badge bg-info text-dark fw-bold">Tổng: @Model.Count() tài khoản</span>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr class="text-secondary small text-uppercase">
+                        <th class="ps-4">ID</th>
+                        <th>Thông tin khách</th>
+                        <th>Tên đăng nhập</th>
+                        <th>Liên hệ</th>
+                        <th class="text-center">Trạng thái</th>
+                        <th class="text-center">Ngày tham gia</th>
+                        <th class="text-center pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var user in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-primary">#@user.MaNguoiDung</td>
+                                <td>
+                                    <div class="fw-bold text-dark">@user.HoTen</div>
+                                    <div class="small text-muted">@user.Email</div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">
+                                        <i class="fa-solid fa-user-tag me-1 text-secondary"></i>@user.TenDangNhap
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="small"><i class="fa-solid fa-phone me-1"></i>@(user.SoDienThoai ?? "N/A")</div>
+                                </td>
+                                <td class="text-center">
+                                    @* FIX LỖI CS1061: Sử dụng IsVerified thay vì TrangThai *@
+                                    @if (user.IsVerified == true)
+                                    {
+                                        <span class="badge bg-success-subtle text-success border border-success px-3">
+                                            <i class="fa-solid fa-circle-check me-1"></i>Đã xác thực
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning px-3">
+                                            <i class="fa-solid fa-clock me-1"></i>Chờ OTP
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-center small text-muted">
+                                    @user.NgayTao?.ToString("dd/MM/yyyy")
+                                </td>
+                                <td class="text-center pe-4">
+                                <div class="btn-group">
+                                    <a asp-action="SuaNguoiDung" asp-route-id="@user.MaNguoiDung" class="btn btn-sm btn-outline-warning">
+                                        <i class="fa-solid fa-user-pen"></i>
+                                    </a>
+                                    
+                                    <form asp-action="XoaNguoiDung" asp-route-id="@user.MaNguoiDung" method="post" 
+                                        onsubmit="return confirm('Khóa tài khoản này nhé brother?');" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="fa-solid fa-user-slash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">Không có dữ liệu người dùng</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .table thead th { font-size: 0.75rem; letter-spacing: 0.5px; }
+        .bg-success-subtle { background-color: #d1e7dd; }
+        .bg-warning-subtle { background-color: #fff3cd; }
+    </style>
+}

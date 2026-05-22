@@ -1,0 +1,108 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Chỉnh sửa người dùng";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header bg-dark text-white py-3 rounded-top-4">
+                    <h4 class="mb-0 fw-bold text-center"><i class="fa fa-user-edit me-2"></i>CẬP NHẬT THÔNG TIN NGƯỜI DÙNG</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        @* Giữ nguyên các dữ liệu hệ thống để không bị mất khi Update *@
+                        <input type="hidden" asp-for="MaNguoiDung" />
+                        <input type="hidden" asp-for="TenDangNhap" />
+                        <input type="hidden" asp-for="MatKhau" />
+                        <input type="hidden" asp-for="PasswordSalt" />
+                        <input type="hidden" asp-for="NgayTao" />
+                        <input type="hidden" asp-for="MaOtp" />
+
+                        <div class="row">
+                            @* Cột 1: Thông tin liên lạc *@
+                            <div class="col-md-6 border-end">
+                                <h5 class="text-primary border-bottom pb-2 mb-3">Thông tin cơ bản</h5>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Tài khoản</label>
+                                    <input class="form-control bg-light fw-bold text-primary" value="@Model.TenDangNhap" disabled />
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="HoTen" class="form-label fw-bold">Họ và tên</label>
+                                    <input asp-for="HoTen" class="form-control rounded-3" placeholder="Nhập họ tên..." />
+                                    <span asp-validation-for="HoTen" class="text-danger"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="Email" class="form-label fw-bold">Email</label>
+                                    <input asp-for="Email" class="form-control rounded-3" placeholder="email@example.com" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="SoDienThoai" class="form-label fw-bold">Số điện thoại</label>
+                                    <input asp-for="SoDienThoai" class="form-control rounded-3" />
+                                    <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            @* Cột 2: Quyền & Trạng thái *@
+                            <div class="col-md-6 ps-4">
+                                <h5 class="text-primary border-bottom pb-2 mb-3">Phân quyền & Hệ thống</h5>
+                                
+                                <div class="mb-4">
+                                    <label asp-for="MaVaiTro" class="form-label fw-bold text-danger">Vai trò người dùng</label>
+                                    @* Select này sẽ lấy dữ liệu từ ViewBag.MaVaiTro do Controller gửi sang *@
+                                    <select asp-for="MaVaiTro" class="form-select border-danger rounded-3 shadow-sm" asp-items="ViewBag.MaVaiTro">
+                                        <option value="">-- Chọn vai trò --</option>
+                                    </select>
+                                    <span asp-validation-for="MaVaiTro" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-4 p-3 bg-light rounded-3 border">
+                                    <label class="form-label fw-bold d-block mb-2">Trạng thái xác minh</label>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" asp-for="IsVerified" id="verifySwitch" style="cursor: pointer;">
+                                        <label class="form-check-label ms-2" for="verifySwitch" style="cursor: pointer;">
+                                            @(Model.IsVerified == true ? "Tài khoản ĐÃ xác minh" : "Tài khoản CHƯA xác minh")
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="DiaChi" class="form-label fw-bold">Địa chỉ</label>
+                                    <textarea asp-for="DiaChi" class="form-control rounded-3" rows="3" placeholder="Địa chỉ thường trú..."></textarea>
+                                    <span asp-validation-for="DiaChi" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4 rounded-pill">
+                                <i class="fa fa-arrow-left me-1"></i> Trở lại danh sách
+                            </a>
+                            <button type="submit" class="btn btn-primary px-5 rounded-pill shadow-sm fw-bold">
+                                <i class="fa fa-save me-1"></i> LƯU THÔNG TIN
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .form-check-input:checked { background-color: #198754; border-color: #198754; }
+        .btn:hover { transform: translateY(-1px); transition: 0.2s; }
+    </style>
+}

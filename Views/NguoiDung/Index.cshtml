@@ -1,0 +1,70 @@
+@model IEnumerable<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.NguoiDung>
+
+@{
+    ViewData["Title"] = "Quản lý Người dùng";
+}
+
+<div class="container-fluid mt-3">
+    <h1 class="text-primary">Danh sách Người dùng</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-success shadow-sm">
+            <i class="fa fa-user-plus"></i> Thêm người dùng mới
+        </a>
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.TenDangNhap)</th>
+                    <th>@Html.DisplayNameFor(model => model.HoTen)</th>
+                    <th>@Html.DisplayNameFor(model => model.Email)</th>
+                    <th>SĐT</th>
+                    <th>@Html.DisplayNameFor(model => model.IsVerified)</th>
+                    <th>@Html.DisplayNameFor(model => model.NgayTao)</th>
+                    <th>Vai trò</th>
+                    <th class="text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model) {
+                <tr>
+                    <td class="fw-bold">@Html.DisplayFor(modelItem => item.TenDangNhap)</td>
+                    <td>@Html.DisplayFor(modelItem => item.HoTen)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                    <td>@Html.DisplayFor(modelItem => item.SoDienThoai)</td>
+                    <td class="text-center">
+                        @if (item.IsVerified == true)
+                        {
+                            <span class="badge bg-success"><i class="fa fa-check"></i> Đã xác minh</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Chưa xác minh</span>
+                        }
+                    </td>
+                    <td>@item.NgayTao?.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @* SỬA LỖI CS8602: Thêm dấu ! và hiện tên Vai Trò thay vì mã số *@
+                        <span class="badge bg-info text-dark">
+                            @item.MaVaiTroNavigation!.TenVaiTro
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <div class="btn-group">
+                            <a asp-action="Edit" asp-route-id="@item.MaNguoiDung" class="btn btn-sm btn-warning">Sửa</a>
+                            <a asp-action="Details" asp-route-id="@item.MaNguoiDung" class="btn btn-sm btn-info text-white">Xem</a>
+                            <a asp-action="Delete" asp-route-id="@item.MaNguoiDung" class="btn btn-sm btn-danger">Xóa</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+}

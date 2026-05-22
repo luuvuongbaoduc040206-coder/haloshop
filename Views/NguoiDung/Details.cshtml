@@ -1,0 +1,59 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Chi tiết người dùng";
+}
+
+<div class="container mt-4">
+    <h1 class="text-info">Hồ sơ người dùng</h1>
+    <hr />
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Thông tin cá nhân: @Model.HoTen</h4>
+            <span class="badge @(Model.IsVerified == true ? "bg-success" : "bg-warning text-dark")">
+                @(Model.IsVerified == true ? "Đã xác minh" : "Chưa xác minh")
+            </span>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TenDangNhap)</dt>
+                <dd class="col-sm-9 fw-bold text-primary">@Html.DisplayFor(model => model.TenDangNhap)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.HoTen)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.HoTen)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Email)</dt>
+                <dd class="col-sm-9 text-muted">@Html.DisplayFor(model => model.Email)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SoDienThoai)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.SoDienThoai)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DiaChi)</dt>
+                <dd class="col-sm-9 small">@Html.DisplayFor(model => model.DiaChi)</dd>
+
+                <dt class="col-sm-3">Vai trò hệ thống</dt>
+                <dd class="col-sm-9">
+                    @* SỬA LỖI CS8602 TẠI ĐÂY: Thêm dấu ! và hiện tên vai trò *@
+                    <span class="badge bg-dark">@Model.MaVaiTroNavigation!.TenVaiTro</span>
+                </dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NgayTao)</dt>
+                <dd class="col-sm-9">@Model.NgayTao?.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                <dt class="col-sm-3 text-muted">Bảo mật</dt>
+                <dd class="col-sm-9 text-muted italic">Mật khẩu đã được mã hóa</dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light text-end">
+            <a asp-action="Edit" asp-route-id="@Model?.MaNguoiDung" class="btn btn-warning shadow-sm">
+                <i class="fa fa-pencil"></i> Chỉnh sửa hồ sơ
+            </a>
+            <a asp-action="Index" class="btn btn-secondary shadow-sm ms-2">Quay lại danh sách</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+}

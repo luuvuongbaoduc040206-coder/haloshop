@@ -1,0 +1,69 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Đăng nhập hệ thống";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="bg-primary" style="height: 5px;"></div>
+                
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fa-solid fa-circle-user fa-4x text-primary mb-3"></i>
+                        <h2 class="fw-bold text-uppercase">Đăng Nhập</h2>
+                        <p class="text-muted small">Chào mừng brother quay trở lại!</p>
+                    </div>
+
+                    @* CHỈ GIỮ LẠI DÒNG NÀY ĐỂ GỌI THÔNG BÁO *@
+                    @await Html.PartialAsync("_Notification")
+
+                    <form asp-controller="NguoiDung" asp-action="DangNhap" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-uppercase">Tên đăng nhập</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-user text-muted"></i></span>
+                                <input name="TenDangNhap" class="form-control form-control-lg rounded-end-3 border-start-0 fs-6"
+                                       placeholder="Tài khoản của bạn..." required autofocus />
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label fw-bold small text-uppercase">Mật khẩu</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-key text-muted"></i></span>
+                                <input name="MatKhau" type="password" class="form-control form-control-lg rounded-end-3 border-start-0 fs-6"
+                                       placeholder="••••••••" required />
+                            </div>
+                        </div>
+
+                        <div class="text-end mb-4">
+                            <a asp-controller="NguoiDung" asp-action="ForgotPassword" class="text-decoration-none small text-muted hover-primary">
+                                <i class="fa-solid fa-unlock-keyhole me-1"></i>Quên mật khẩu?
+                            </a>
+                        </div>
+
+                        <div class="d-grid shadow-sm">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-3 py-3 fw-bold text-uppercase">
+                                Đăng nhập ngay <i class="fa-solid fa-right-to-bracket ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-4 pt-2 border-top">
+                        <p class="mb-1 text-muted">Chưa có tài khoản?
+                            <a asp-controller="NguoiDung" asp-action="Register" class="text-primary text-decoration-none fw-bold">Đăng ký ngay</a>
+                        </p>
+                        <a asp-controller="Home" asp-action="Index" class="text-muted small text-decoration-none d-inline-block mt-2">
+                            <i class="fa-solid fa-house-chimney me-1"></i> Quay lại trang chủ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

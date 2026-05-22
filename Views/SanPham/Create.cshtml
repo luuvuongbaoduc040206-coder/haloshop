@@ -1,0 +1,118 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.SanPham
+
+@{
+    ViewData["Title"] = "Chỉnh sửa Siêu Phẩm";
+}
+
+<style>
+    /* Tổng thể nền tối mờ ảo */
+    .admin-edit-container {
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+        overflow: hidden;
+    }
+    /* Thanh tiêu đề Gradient */
+    .admin-header {
+        background: linear-gradient(90deg, #6366f1, #a855f7);
+        padding: 20px;
+        color: white;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        display: flex;
+        align-items: center;
+    }
+    /* Style cho các ô nhập liệu */
+    .form-control, .form-select {
+        background: rgba(30, 41, 59, 0.7) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: #fff !important;
+        border-radius: 12px;
+        padding: 12px;
+        transition: 0.3s;
+    }
+    .form-control:focus {
+        border-color: #6366f1 !important;
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.4) !important;
+    }
+    .control-label {
+        color: #94a3b8;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+    /* Nút bấm xịn sò */
+    .btn-save {
+        background: #10b981;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+    .btn-save:hover {
+        background: #059669;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+    }
+</style>
+
+<div class="container py-5">
+    <div class="admin-edit-container shadow-2xl" data-aos="zoom-in">
+        <div class="admin-header">
+            <i class="fa-solid fa-gear-code me-3"></i>
+            HỆ THỐNG CẬP NHẬT: @Model.TenSanPham
+        </div>
+
+        <form asp-action="Edit" class="p-4 p-md-5">
+            <input type="hidden" asp-for="MaSanPham" />
+            
+            <div class="row g-4">
+                <div class="col-md-12">
+                    <label asp-for="TenSanPham" class="control-label">Tên sản phẩm</label>
+                    <input asp-for="TenSanPham" class="form-control" />
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Gia" class="control-label">Giá niêm yết (VNĐ)</label>
+                    <input asp-for="Gia" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="GiaGiam" class="control-label">Giá khuyến mãi</label>
+                    <input asp-for="GiaGiam" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="SoLuongTon" class="control-label">Tồn kho</label>
+                    <input asp-for="SoLuongTon" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="MaLoai" class="control-label">Danh mục hệ máy</label>
+                    <select asp-for="MaLoai" class="form-select" asp-items="ViewBag.MaLoai"></select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="HinhAnh" class="control-label">Tên file ảnh (VD: sp1.jpg)</label>
+                    <input asp-for="HinhAnh" class="form-control" />
+                </div>
+
+                <div class="col-md-12">
+                    <label asp-for="MoTaFull" class="control-label">Nội dung mô tả sản phẩm</label>
+                    <textarea asp-for="MoTaFull" class="form-control" rows="6"></textarea>
+                </div>
+
+                <div class="col-12 d-flex justify-content-between mt-5">
+                    <a asp-action="Index" class="btn btn-outline-light rounded-pill px-4">
+                        <i class="fa-solid fa-arrow-left me-2"></i> Quay lại
+                    </a>
+                    <button type="submit" class="btn btn-save">
+                        LƯU THAY ĐỔI <i class="fa-solid fa-floppy-disk ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

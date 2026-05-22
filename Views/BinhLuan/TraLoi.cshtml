@@ -1,0 +1,71 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.BinhLuan
+
+@{
+    ViewData["Title"] = "Phản hồi bình luận";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white py-3 rounded-top-4">
+            <h5 class="mb-0 fw-bold"><i class="fa-solid fa-reply me-2"></i>QUẢN LÝ PHẢN HỒI BÌNH LUẬN</h5>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="TraLoiBinhLuan" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="MaBinhLuan" />
+                
+                @* Các trường dữ liệu cũ cần giữ nguyên khi Save *@
+                <input type="hidden" asp-for="MaSanPham" />
+                <input type="hidden" asp-for="MaNguoiDung" />
+                <input type="hidden" asp-for="NgayGui" />
+                <input type="hidden" asp-for="SoSao" />
+                <input type="hidden" asp-for="LoaiBinhLuan" />
+
+                <div class="row">
+                    <div class="col-md-5 border-end">
+                        <h6 class="fw-bold text-secondary text-uppercase small mb-3">Nội dung từ khách hàng</h6>
+                        <div class="p-3 rounded-3 mb-3" style="background: #f8f9fa; border-left: 4px solid #dee2e6;">
+                            <p class="mb-2 italic text-dark">"@Model.NoiDung"</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-warning text-dark">@Model.SoSao <i class="fa-solid fa-star"></i></span>
+                                <small class="text-muted">Ngày gửi: @Model.NgayGui?.ToString("dd/MM/yyyy HH:mm")</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <label class="fw-bold mb-2">Trạng thái hiển thị</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="TrangThai" value="true" 
+                                    @(Model.TrangThai == true ? "checked" : "")>
+                                <label class="form-check-label">Cho phép hiển thị trên web</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7">
+                        <h6 class="fw-bold text-primary text-uppercase small mb-3">Phản hồi của cửa hàng</h6>
+                        <div class="form-group mb-4">
+                            <label asp-for="TraLoi" class="control-label mb-2 fw-bold small">Nội dung trả lời:</label>
+                            <textarea asp-for="TraLoi" class="form-control rounded-3" rows="6" 
+                                      placeholder="Chào @(Model.MaNguoiDungNavigation?.HoTen ?? "Brother"), cảm ơn bạn đã ủng hộ shop..."></textarea>
+                            <span asp-validation-for="TraLoi" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4 rounded-pill fw-bold">
+                                <i class="fa-solid fa-paper-plane me-2"></i>Lưu phản hồi
+                            </button>
+                            <a asp-action="BinhLuan" class="btn btn-outline-secondary px-4 rounded-pill">
+                                Quay lại danh sách
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

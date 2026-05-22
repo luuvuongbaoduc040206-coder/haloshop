@@ -1,0 +1,66 @@
+@model IEnumerable<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.LoaiHang>
+
+@{
+    ViewData["Title"] = "Quản lý Loại hàng";
+}
+
+<div class="container-fluid mt-3">
+    <h1 class="text-primary">Danh mục Loại hàng</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-success shadow-sm">
+            <i class="fa fa-plus"></i> Thêm loại hàng mới
+        </a>
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered shadow-sm bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>Tên Loại Hàng</th>
+                    <th>Thuộc Danh Mục (Cấp cha)</th>
+                    <th class="text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model) {
+                <tr>
+                    <td class="fw-bold text-dark">
+                        @Html.DisplayFor(modelItem => item.TenLoai)
+                    </td>
+                    <td>
+                        @if (item.MaLoaiChaNavigation != null)
+                        {
+                            @* SỬA LỖI CS8602: Thêm dấu ! và hiện tên loại cha *@
+                            <span class="badge bg-info text-dark">
+                                <i class="fa fa-folder-open"></i> @item.MaLoaiChaNavigation!.TenLoai
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-light text-muted border">Danh mục chính</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        <div class="btn-group" role="group">
+                            <a asp-action="Edit" asp-route-id="@item.MaLoai" class="btn btn-sm btn-warning">
+                                <i class="fa fa-pencil"></i> Sửa
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.MaLoai" class="btn btn-sm btn-info text-white">
+                                <i class="fa fa-eye"></i> Xem
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.MaLoai" class="btn btn-sm btn-danger">
+                                <i class="fa fa-trash"></i> Xóa
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+}

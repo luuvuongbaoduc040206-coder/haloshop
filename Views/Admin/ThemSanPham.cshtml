@@ -1,0 +1,77 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.SanPham
+
+@{
+    ViewData["Title"] = "Thêm sản phẩm mới";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-success text-white py-3">
+            <h5 class="mb-0 fw-bold"><i class="fas fa-plus-circle me-2"></i> THÊM SẢN PHẨM HALO GAME</h5>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="ThemSanPham" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên sản phẩm</label>
+                            <input asp-for="TenSanPham" class="form-control" placeholder="Nhập tên game..." />
+                            <span asp-validation-for="TenSanPham" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Giá bán (VNĐ)</label>
+                                <input asp-for="Gia" type="number" class="form-control" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Loại sản phẩm</label>
+                                <select asp-for="MaLoai" class="form-control" asp-items="ViewBag.MaLoai">
+                                    <option value="">-- Chọn loại --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-primary">Mô tả chi tiết sản phẩm</label>
+                            <textarea asp-for="MoTa" class="form-control" rows="6" placeholder="Nhập cốt truyện, cấu hình hoặc đặc điểm nổi bật của game..."></textarea>
+                            <span asp-validation-for="MoTa" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Hình ảnh minh họa</label>
+                            <input type="file" name="fHinhAnh" class="form-control mb-2" accept="image/*" onchange="previewImage(this)" />
+                            <div class="border rounded bg-light d-flex align-items-center justify-content-center" style="min-height: 300px;">
+                                <img id="preview" src="~/images/no-image.png" class="img-fluid rounded" style="max-height: 280px;" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+                <div class="d-flex justify-content-between">
+                    <a asp-action="SanPham" class="btn btn-outline-secondary px-4">Quay lại</a>
+                    <button type="submit" class="btn btn-success px-5 fw-bold">LƯU SẢN PHẨM</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) { $('#preview').attr('src', e.target.result); }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

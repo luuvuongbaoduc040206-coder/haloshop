@@ -1,0 +1,51 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.ChiTietDonHang
+
+@{
+    ViewData["Title"] = "Xóa chi tiết đơn hàng";
+}
+
+<div class="container mt-4">
+    <h1 class="text-danger">Xác nhận xóa</h1>
+    <h3 class="alert alert-danger">Bạn có chắc chắn muốn xóa mục này khỏi đơn hàng không?</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Thông tin mục hàng</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Mã đơn hàng</dt>
+                <dd class="col-sm-9">
+                    @* Sửa lỗi CS8602 bằng dấu ! *@
+                    <span class="badge bg-secondary">#@Model.MaDonHangNavigation!.MaDonHang</span>
+                </dd>
+
+                <dt class="col-sm-3">Tên sản phẩm</dt>
+                <dd class="col-sm-9">
+                    @* Hiển thị Tên sản phẩm thay vì Mã *@
+                    <strong>@Model.MaSanPhamNavigation!.TenSanPham</strong>
+                </dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SoLuong)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.SoLuong)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DonGia)</dt>
+                <dd class="col-sm-9">@Model.DonGia?.ToString("N0") VNĐ</dd>
+
+                <dt class="col-sm-3 fw-bold text-danger">Thành tiền</dt>
+                <dd class="col-sm-9 fw-bold text-danger">
+                    @((Model.SoLuong * Model.DonGia)?.ToString("N0")) VNĐ
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light">
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="MaChiTiet" />
+                <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                    <i class="fa fa-trash"></i> Xác nhận xóa vĩnh viễn
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 ms-2 shadow-sm">Hủy bỏ</a>
+            </form>
+        </div>
+    </div>
+</div>

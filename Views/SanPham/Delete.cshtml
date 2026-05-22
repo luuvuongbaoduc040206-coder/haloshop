@@ -1,0 +1,76 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.SanPham
+
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<div class="container mt-4">
+    <h1 class="text-danger"><i class="fa fa-trash"></i> Xác nhận xóa sản phẩm</h1>
+
+    <div class="alert alert-danger shadow-sm">
+        <h4 class="alert-heading">Cảnh báo!</h4>
+        <p>Bạn có chắc chắn muốn xóa sản phẩm <strong>@Model.TenSanPham</strong> không?</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Thông tin chi tiết</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 text-center border-end">
+                    @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                    {
+                        <img src="~/images/@Model.HinhAnh" alt="Product" class="img-fluid rounded shadow-sm" style="max-height: 250px;" />
+                    }
+                    else
+                    {
+                        <img src="~/images/no-image.png" alt="No Image" class="img-fluid rounded" style="max-height: 200px;" />
+                    }
+                </div>
+                <div class="col-md-8">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Tên sản phẩm</dt>
+                        <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.TenSanPham)</dd>
+
+                        <dt class="col-sm-4">Giá bán</dt>
+                        <dd class="col-sm-8 text-danger fw-bold">
+                            @* ĐÃ FIX CS0019: Xóa ?? 0m *@
+                            @(((decimal)Model.Gia).ToString("N0")) đ
+                        </dd>
+
+                        <dt class="col-sm-4">Loại hàng</dt>
+                        <dd class="col-sm-8">
+                            @* ĐÃ FIX CS8602: Dùng ?. và ?? *@
+                            <span class="badge bg-info text-dark">
+                                @(Model.MaLoaiNavigation?.TenLoai ?? "Chưa phân loại")
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-4">Số lượng tồn</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.SoLuongTon)</dd>
+
+                        <dt class="col-sm-4">Hệ máy</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.HeMay)</dd>
+
+                        <dt class="col-sm-4">Nhà sản xuất</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.NhaSanXuat)</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer bg-light">
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="MaSanPham" />
+                <button type="submit" class="btn btn-danger px-4">
+                    <i class="fa fa-check"></i> Xác nhận xóa
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 ms-2">Hủy bỏ</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+}

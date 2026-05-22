@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Liên hệ với chúng tôi";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="row g-0">
+            <div class="col-md-5 bg-primary text-white p-5 d-flex flex-column justify-content-center">
+                <h2 class="fw-bold mb-4">Kết nối với Đức</h2>
+                <p class="mb-4 opacity-75">Nếu brother có bất kỳ thắc mắc nào về đơn hàng hoặc sản phẩm, đừng ngần ngại gửi tin nhắn cho mình nhé!</p>
+                <ul class="list-unstyled">
+                    <li class="mb-3"><i class="fa-solid fa-phone me-3"></i> 0912 983 712</li>
+                    <li class="mb-3"><i class="fa-solid fa-envelope me-3"></i> duc.luuvuong@email.com</li>
+                    <li><i class="fa-solid fa-location-dot me-3"></i> Cà Mau, Việt Nam</li>
+                </ul>
+            </div>
+            <div class="col-md-7 p-5 bg-white">
+                <h3 class="text-dark fw-bold mb-4">Gửi tin nhắn</h3>
+                <form asp-controller="Home" asp-action="SendContact" method="post">
+                    <div class="mb-3">
+                        <input type="text" name="name" class="form-control" placeholder="Họ và tên của brother" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" name="email" class="form-control" placeholder="Email liên hệ" required>
+                    </div>
+                    <div class="mb-3">
+                        <textarea name="message" class="form-control" rows="4" placeholder="Nội dung cần hỗ trợ..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold rounded-pill shadow-sm py-2">
+                        Gửi ngay <i class="fa-solid fa-paper-plane ms-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

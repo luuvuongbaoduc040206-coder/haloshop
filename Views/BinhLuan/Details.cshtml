@@ -1,0 +1,59 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.BinhLuan
+
+@{
+    ViewData["Title"] = "Chi tiết bình luận";
+}
+
+<div class="container mt-4">
+    <h1 class="text-info">Chi tiết bình luận</h1>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0">Thông tin chi tiết</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NoiDung)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.NoiDung)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NgayGui)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.NgayGui)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LoaiBinhLuan)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.LoaiBinhLuan)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SoSao)</dt>
+                <dd class="col-sm-9">
+                    <span class="text-warning fw-bold">@Model.SoSao ⭐</span>
+                </dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TrangThai)</dt>
+                <dd class="col-sm-9">
+                    <span class="badge @(Model.TrangThai == true ? "bg-success" : "bg-danger")">
+                        @(Model.TrangThai == true ? "Đang hiển thị" : "Đang ẩn")
+                    </span>
+                </dd>
+
+                <dt class="col-sm-3">Người gửi bình luận</dt>
+                <dd class="col-sm-9">
+                    @* SỬA LỖI CS8602 TẠI ĐÂY: Thêm dấu ! và đổi sang hiển thị HoTen *@
+                    @Html.DisplayFor(model => model.MaNguoiDungNavigation!.HoTen)
+                </dd>
+
+                <dt class="col-sm-3">Sản phẩm</dt>
+                <dd class="col-sm-9">
+                    @* SỬA LỖI CS8602 TẠI ĐÂY: Thêm dấu ! và đổi sang hiển thị TenSanPham *@
+                    @Html.DisplayFor(model => model.MaSanPhamNavigation!.TenSanPham)
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light text-end">
+            <a asp-action="TraLoi" asp-route-id="@Model.MaBinhLuan" class="btn btn-primary">
+                <i class="fa-solid fa-reply"></i> Trả lời
+            </a>
+            
+            <a asp-action="Edit" asp-route-id="@Model?.MaBinhLuan" class="btn btn-warning">Chỉnh sửa</a>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+        </div>
+    </div>
+</div>

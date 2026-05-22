@@ -1,0 +1,43 @@
+@model IEnumerable<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.BinhLuan>
+
+@{
+    ViewData["Title"] = "Quản lý bình luận";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; // Đảm bảo đúng đường dẫn layout của Brother nhé
+}
+
+<div class="container-fluid mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h4>Danh sách bình luận</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Người gửi</th>
+                        <th>Sản phẩm</th>
+                        <th>Nội dung</th>
+                        <th>Ngày gửi</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>@item.MaNguoiDungNavigation?.HoTen</td>
+                            <td>@item.MaSanPhamNavigation?.TenSanPham</td>
+                            <td>@item.NoiDung</td>
+                            <td>@item.NgayGui?.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <a asp-action="TraLoi" asp-route-id="@item.MaBinhLuan" class="btn btn-primary btn-sm">Trả lời</a>
+                                <form asp-action="XoaBinhLuan" asp-route-id="@item.MaBinhLuan" method="post" style="display:inline;">
+                                    <button class="btn btn-danger btn-sm" onclick="return confirm('Xóa bình luận này?')">Xóa</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

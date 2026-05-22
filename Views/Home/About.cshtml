@@ -1,0 +1,112 @@
+@{
+    ViewData["Title"] = "Về chúng tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .about-header {
+        background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), 
+                    url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070');
+        background-size: cover;
+        background-position: center;
+        padding: 100px 0;
+        border-radius: 0 0 50px 50px;
+        margin-top: -24px;
+    }
+
+    .story-card {
+        background: rgba(30, 41, 59, 0.6);
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        overflow: hidden;
+        color: #f8fafc;
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(99, 102, 241, 0.2);
+        color: #818cf8;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .student-info {
+        background: rgba(15, 23, 42, 0.5);
+        border-left: 5px solid #6366f1;
+        padding: 25px;
+        border-radius: 0 20px 20px 0;
+        color: #e2e8f0;
+    }
+
+    /* Đảm bảo chữ nổi bật trên nền tối */
+    h2, h4, h5 { color: #f8fafc !important; }
+    .text-muted { color: #94a3b8 !important; }
+    .text-dark { color: #e2e8f0 !important; }
+</style>
+
+<div class="about-header text-center text-white mb-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3">HALO SHOP</h1>
+        <p class="lead opacity-75">Hành trình từ niềm đam mê đến giải pháp công nghệ</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <h2 class="fw-bold mb-4">Câu chuyện của tôi</h2>
+            <p class="text-muted mb-4" style="line-height: 1.8;">
+                Chào brother! Mình là <strong>Bảo Đức</strong>, một sinh viên ngành Công nghệ thông tin với niềm đam mê mãnh liệt dành cho thế giới Game. 
+                Dự án <strong>Halo Shop</strong> không chỉ đơn thuần là một đồ án kết thúc học phần, mà là kết quả của quá trình nghiên cứu và 
+                hiện thực hóa ý tưởng về một cửa hàng chuyên biệt dành cho cộng đồng Game thủ Việt Nam.
+            </p>
+
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <div class="feature-icon"><i class="fa-solid fa-code"></i></div>
+                    <h5 class="fw-bold">Công nghệ hiện đại</h5>
+                    <p class="small text-muted">Xây dựng trên nền tảng ASP.NET Core MVC mạnh mẽ, bảo mật và hiệu năng cao.</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-icon"><i class="fa-solid fa-heart"></i></div>
+                    <h5 class="fw-bold">Tâm huyết cá nhân</h5>
+                    <p class="small text-muted">Tỉ mỉ trong từng dòng code và giao diện để mang lại trải nghiệm tốt nhất.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="story-card p-4">
+                <h4 class="fw-bold mb-4">Thông tin thực hiện</h4>
+                <div class="student-info mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary rounded-circle p-3 me-3 text-white">
+                            <i class="fa-solid fa-user-graduate fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0 fw-bold">Lưu Vương Bảo Đức</h5>
+                            <small class="text-muted">Mã SV: 241725</small>
+                        </div>
+                    </div>
+                    <p class="mb-0 text-dark"><strong>Lớp:</strong> DH24TIN07</p>
+                    <p class="mb-0 text-dark"><strong>Đồ án:</strong> Công nghệ Web</p>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p class="text-muted small">"Code is like humor. When you have to explain it, it’s bad."</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="https://zalo.me/0912983712" class="btn btn-outline-light rounded-pill px-4">
+                            <i class="fa-solid fa-comment-dots me-2"></i>Liên hệ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Halo Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
+        #wrapper { display: flex; width: 100%; align-items: stretch; }
+        /* Sidebar */
+        #sidebar { min-width: 260px; max-width: 260px; background: #2c3e50; color: #fff; min-height: 100vh; transition: all 0.3s; position: sticky; top: 0; }
+        #sidebar .sidebar-header { padding: 25px 20px; background: #1a252f; text-align: center; border-bottom: 1px solid #34495e; }
+        #sidebar ul li a { padding: 15px 25px; font-size: 1.05em; display: block; color: #abb2b9; text-decoration: none; border-bottom: 1px solid #34495e; transition: 0.2s; }
+        #sidebar ul li a:hover { color: #fff; background: #34495e; padding-left: 30px; }
+        #sidebar ul li.active > a { color: #fff; background: #3498db; border-left: 5px solid #fff; }
+        /* Content Area */
+        #content { width: 100%; padding: 0; position: relative; }
+        .admin-navbar { background: #fff; padding: 15px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 25px; }
+        .main-container { padding: 0 30px 30px 30px; }
+        .card { border: none; border-radius: 12px; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .card:hover { transform: translateY(-5px); }
+        /* Badge cho đơn hàng mới */
+        .badge-notify { font-size: 0.7em; position: relative; top: -10px; left: -5px; }
+    </style>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div id="wrapper">
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <h4 class="fw-bold text-info mb-0"><i class="fa-solid fa-bolt me-2"></i>HALO ADMIN</h4>
+            </div>
+            <ul class="list-unstyled components">
+                @* Logic kiểm tra Active Menu *@
+                @{
+                    var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+                }
+
+                <li class="@(currentAction == "Index" ? "active" : "")">
+                    <a asp-controller="Admin" asp-action="Index"><i class="fa-solid fa-chart-pie me-2"></i>Dashboard</a>
+                </li>
+                
+                <li class="@(currentAction == "SanPham" || currentAction == "ThemSanPham" || currentAction == "SuaSanPham" ? "active" : "")">
+                    <a asp-controller="Admin" asp-action="SanPham"><i class="fa-solid fa-box-archive me-2"></i>Quản lý sản phẩm</a>
+                </li>
+
+                @* Thay vì kiểm tra từng tên Action, brother có thể dùng .Contains() *@
+                <li class="@(currentAction == "DonHang" || currentAction == "ChiTietDonHang" || currentAction == "SuaDonHang" ? "active" : "")">
+                    <a asp-controller="Admin" asp-action="DonHang"><i class="fa-solid fa-receipt me-2"></i>Đơn hàng</a>
+                </li>
+
+                <li class="@(currentAction == "KhachHang" ? "active" : "")">
+                    <a asp-controller="Admin" asp-action="KhachHang"><i class="fa-solid fa-users-gear me-2"></i>Khách hàng</a>
+                </li>
+                <li class="@(currentAction == "BinhLuan" ? "active" : "")">
+                    <a asp-controller="Admin" asp-action="BinhLuan"><i class="fa-solid fa-comments me-2"></i>Quản lý bình luận</a>
+                </li>
+                <li class="mt-4">
+                    <a asp-controller="Home" asp-action="Index" class="text-warning"><i class="fa-solid fa-shop me-2"></i>Về trang chủ Shop</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="content">
+            <nav class="navbar navbar-expand-lg admin-navbar">
+                <div class="container-fluid p-0">
+                    <h5 class="mb-0 fw-bold text-secondary">
+                        <i class="fa-solid fa-bars me-2 d-lg-none"></i> Hệ thống quản trị
+                    </h5>
+                    <div class="ms-auto d-flex align-items-center">
+                        <span class="me-3 d-none d-md-inline">
+                            Chào, <strong>@(Context.Session.GetString("TenUser") ?? "Quản trị viên")</strong>
+                        </span>
+                        <div class="dropdown">
+                            <button class="btn btn-light dropdown-toggle" type="button" id="adminAccount" data-bs-toggle="dropdown">
+                                <i class="fa-solid fa-circle-user fa-lg text-primary"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                <li><a class="dropdown-item" asp-controller="NguoiDung" asp-action="Logout"><i class="fa-solid fa-right-from-bracket me-2 text-danger"></i>Đăng xuất</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="main-container">
+                <div class="container-fluid px-0 mb-3">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                            <i class="fa-solid fa-check-circle me-2"></i> @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i> @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+                </div>
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

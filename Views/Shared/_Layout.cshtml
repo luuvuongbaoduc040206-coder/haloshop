@@ -1,0 +1,285 @@
+﻿@using Microsoft.AspNetCore.Http
+@using LuuVuongBaoDuc_DH24TIN07_BaoCao.Helpers
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var sessionCart = HttpContextAccessor.HttpContext?.Session.Get<List<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.CartItem>>("GioHang") ?? new List<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.CartItem>();
+    var tongSoLuong = sessionCart.Sum(x => x.SoLuong);
+    var tenHienThi = HttpContextAccessor.HttpContext?.Session.GetString("TenUser");
+    var maVaiTro = HttpContextAccessor.HttpContext?.Session.GetInt32("MaVaiTro");
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Halo Game Shop</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root { --primary-color: #6366f1; --secondary-color: #a855f7; --dark-bg: #0f172a; }
+        html, body { height: 100%; margin: 0; }
+        body { background-color: var(--dark-bg); font-family: 'Inter', sans-serif; color: #f8fafc; display: flex; flex-direction: column; }
+        .main-wrapper { flex: 1 0 auto; padding-top: 80px; }
+        footer { flex-shrink: 0; background: #020617; border-top: 1px solid rgba(255,255,255,0.05); }
+        .navbar { background: rgba(15, 23, 42, 0.8) !important; backdrop-filter: blur(15px); }
+        .cart-badge { background-color: #ef4444 !important; }
+        .zalo-float { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #0084ff; border-radius: 50%; z-index: 999; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(0, 132, 255, 0.4); animation: pulse-zalo 2s infinite; text-decoration: none; }
+        .dropdown-menu-dark { background-color: rgba(30, 41, 59, 0.98); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .dropdown-item:hover { background-color: rgba(99, 102, 241, 0.1); color: var(--primary-color); }
+        /* Hiệu ứng mượt cho dropdown item */
+        .dropdown-item {
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(99, 102, 241, 0.15) !important;
+            color: #6366f1 !important;
+            transform: translateX(8px);
+        }
+
+        .dropdown-menu-dark {
+            border-radius: 15px;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+        }
+    </style>
+</head>
+<body>
+    @Html.AntiForgeryToken()
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark shadow-lg fixed-top" style="background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(10px);">
+            <div class="container" data-aos="fade-down">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <div class="bg-primary rounded-3 p-2 me-2"><i class="fa-solid fa-gamepad text-white"></i></div>
+                    <span class="fw-bold">HALO SHOP</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto ms-lg-4">
+                        <li class="nav-item"><a class="nav-link fw-semibold px-3" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link fw-semibold px-3" asp-controller="Home" asp-action="About">Giới thiệu</a></li>
+                        <li class="nav-item"><a class="nav-link fw-semibold px-3" asp-controller="LienHe" asp-action="Create">Liên hệ</a></li>
+                            <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle px-3 fw-semibold text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-layer-group me-1 text-primary"></i> Danh mục sản phẩm
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark border-0 shadow-lg mt-2 py-2" aria-labelledby="navbarDropdown">
+                                <li>
+                                    <a class="dropdown-item py-2" asp-controller="SanPham" asp-action="Index" asp-route-maLoai="3">
+                                        <i class="fa-brands fa-playstation me-2 text-primary"></i> PlayStation
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item py-2" asp-controller="SanPham" asp-action="Index" asp-route-maLoai="5">
+                                        <i class="fa-solid fa-gamepad me-2 text-danger"></i> Nintendo
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item py-2" asp-controller="SanPham" asp-action="Index" asp-route-maLoai="1">
+                                        <i class="fa-brands fa-xbox me-2 text-success"></i> Xbox
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider opacity-25"></li>
+                                <li>
+                                    <a class="dropdown-item py-2" asp-controller="SanPham" asp-action="Index" asp-route-maLoai="4">
+                                        <i class="fa-solid fa-compact-disc me-2 text-info"></i> Đĩa Game
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-3">
+                        <a class="nav-link text-white position-relative" asp-controller="GioHang" asp-action="Index">
+                            <i class="fa-solid fa-cart-shopping fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger @(tongSoLuong == 0 ? "d-none" : "")">@tongSoLuong</span>
+                        </a>
+                        @if (!string.IsNullOrEmpty(tenHienThi))
+                        {
+                            <a href="#" class="nav-link text-white position-relative me-3" id="notiBell" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-bell fs-5"></i>
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notiCount" style="font-size: 0.6rem; display: none;">0</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark shadow-lg border-0 mt-2" style="width: 300px;">
+                                <li class="px-3 py-2 fw-bold text-primary border-bottom border-secondary">Thông báo mới</li>
+                                <div id="notiList">
+                                    <li class="px-3 py-3 text-white-50 small text-center">Chưa có thông báo nào</li>
+                                </div>
+                            </ul>
+                        }
+                        <div class="dropdown">
+                            @if (!string.IsNullOrEmpty(tenHienThi)) {
+                                <button class="btn btn-outline-light rounded-pill px-4 dropdown-toggle fw-bold" data-bs-toggle="dropdown">
+                                    <i class="fa-solid fa-circle-user me-2 text-primary"></i>@tenHienThi
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark border-0 mt-3 shadow-lg">
+                                    @if (maVaiTro == 1) { <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index"><i class="fa-solid fa-user-shield me-2 text-warning"></i>Quản lý</a></li> }
+                                    <li><a class="dropdown-item" asp-controller="NguoiDung" asp-action="Profile"><i class="fa-solid fa-address-card me-2 text-info"></i>Hồ sơ</a></li>
+                                    <li><hr class="dropdown-divider opacity-25"></li>
+                                    <li><a class="dropdown-item text-danger" asp-controller="NguoiDung" asp-action="Logout"><i class="fa-solid fa-power-off me-2"></i>Đăng xuất</a></li>
+                                </ul>
+                            } else {
+                                <a class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" asp-controller="NguoiDung" asp-action="DangNhap">Đăng nhập</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="main-wrapper">
+    <div class="container py-4">
+        @RenderBody()
+    </div>
+</main>
+
+    <a href="https://zalo.me/0912983712" target="_blank" class="zalo-float"><i class="fa-solid fa-comment-dots text-white fs-3"></i></a>
+
+    <footer class="footer mt-auto py-5" style="background-color: #020617; border-top: 1px solid rgba(255,255,255,0.1);">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-4 g-4">
+                
+                <div class="col">
+                    <h5 class="text-white fw-bold mb-3"><i class="fa-solid fa-gamepad text-primary"></i> HALO SHOP</h5>
+                    <p class="small text-white-50">Cung cấp các sản phẩm game chính hãng, uy tín nhất thị trường. Chất lượng là ưu tiên hàng đầu!</p>
+                </div>
+
+                <div class="col">
+                    <h5 class="text-white fw-bold mb-3"><i class="fa-solid fa-map-location-dot text-danger"></i> ĐỊNH VỊ</h5>
+                    <p class="small text-white-50 mb-0">
+                        <i class="fa-solid fa-location-dot text-white me-2"></i> Trường ĐH Nam Cần Thơ
+                    </p>
+                </div>
+
+                <div class="col">
+                    <h5 class="text-white fw-bold mb-3"><i class="fa-solid fa-headset text-warning"></i> LIÊN HỆ</h5>
+                    <p class="small text-white-50 mb-1">
+                        <i class="fa-solid fa-phone text-success me-2"></i> 0912 983 712
+                    </p>
+                    <p class="small text-white-50 mb-0">
+                        <i class="fa-solid fa-envelope text-info me-2"></i> halo@shop.com
+                    </p>
+                </div>
+
+                <div class="col">
+                    <h5 class="text-white fw-bold mb-3">KHÁM PHÁ</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50">Chính sách bảo hành</a></li>
+                        <li><a href="#" class="text-decoration-none text-white-50">Hướng dẫn mua hàng</a></li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <div class="text-center pt-4 mt-4 border-top border-white border-opacity-10">
+                <p class="small text-white-50 mb-0">© 2026 Halo Game Shop - LuuVuongBaoDuc_DH24TIN07</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // 1. Khởi tạo hiệu ứng (AOS & Tilt)
+        AOS.init({ duration: 800, once: true });
+        VanillaTilt.init(document.querySelectorAll("[data-tilt]"), { max: 12, speed: 400, glare: true, "max-glare": 0.3, scale: 1.05 });
+
+        $(document).ready(function () {
+            // 2. Tự động ẩn các alert thông báo mặc định
+            setTimeout(function () { 
+                $(".alert").fadeTo(500, 0).slideUp(500, function () { $(this).remove(); }); 
+            }, 4000);
+
+            // 3. Xử lý Load thông báo (Bell)
+            loadNotifications();
+            setInterval(function() {
+                loadNotifications();
+            }, 60000); 
+
+            // 4. --- CODE XỬ LÝ "MUA NGAY" KHÔNG LOAD LẠI TRANG ---
+            $(document).on('click', '.btn-add-to-cart', function (e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var token = $('input[name="__RequestVerificationToken"]').val();
+
+                $.ajax({
+                    url: '/GioHang/ThemGioHang',
+                    type: 'POST',
+                    data: { __RequestVerificationToken: token, id: id },
+                    success: function (response) {
+                        if (response.success) {
+                            Swal.fire({
+                                title: 'NGON LÀNH!',
+                                text: 'Đã thêm siêu phẩm vào giỏ hàng!',
+                                icon: 'success',
+                                background: '#0f172a',
+                                color: '#fff',
+                                confirmButtonColor: '#6366f1',
+                                timer: 2000
+                            });
+                            var badge = $('.badge.bg-danger'); 
+                            badge.text(response.tongSoLuong);
+                            badge.removeClass('d-none');
+                        } else {
+                            Swal.fire({
+                                title: 'Thông báo',
+                                text: response.message,
+                                icon: 'warning',
+                                showCancelButton: true,
+                                confirmButtonText: 'Đăng nhập ngay',
+                                cancelButtonText: 'Để sau'
+                            }).then((result) => {
+                                if (result.isConfirmed) {
+                                    window.location.href = '/NguoiDung/DangNhap';
+                                }
+                            });
+                        }
+                    },
+                    error: function() {
+                        Swal.fire('Lỗi!', 'Đã xảy ra lỗi khi thêm vào giỏ hàng.', 'error');
+                    }
+                });
+            });
+        });
+
+        // 5. Hàm thực hiện gọi AJAX lấy thông báo
+        function loadNotifications() {
+            $.ajax({
+                url: '/NguoiDung/GetUnreadNotifications',
+                type: 'GET',
+                success: function (res) {
+                    if (res && res.count > 0) {
+                        $('#notiCount').text(res.count).show();
+                        let html = '';
+                        res.data.forEach(item => {
+                            html += `<li class="px-3 py-2 border-bottom border-secondary">
+                                        <a href="/SanPham/Details/${item.maSanPham}" class="text-decoration-none text-white small">
+                                            Admin đã phản hồi bình luận về <b>${item.tenSanPham}</b>
+                                        </a>
+                                    </li>`;
+                        });
+                        $('#notiList').html(html);
+                    }
+                }
+            });
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,139 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.DonHang
+
+@{
+    ViewData["Title"] = "Thanh toán qua mã QR";
+    
+    // --- CẤU HÌNH THÔNG TIN TỪ VIETQR API CỦA BROTHER ---
+    string BANK_ID = "ICB";             // Ngân hàng VietinBank (Công thương)
+    string ACCOUNT_NO = "106879049052";  // Số tài khoản của brother
+    string ACCOUNT_NAME = "LUU VUONG BAO DUC"; // Tên chủ tài khoản
+    
+    // Chuyển hóa dữ liệu từ Model để truyền vào API
+    // Ép kiểu long để đảm bảo số tiền là số nguyên (ví dụ: 13990000)
+    string amount = Model?.TongTien != null ? ((long)Model.TongTien).ToString() : "0";
+    
+    // Nội dung chuyển khoản: HALOGAME + Mã đơn hàng (giống tham số 'content' trong JSON)
+    string description = $"HALOGAME {Model?.MaDonHang}";
+    
+    // Khởi tạo Link QR động (Sử dụng mẫu compact2 chuyên nghiệp)
+    // Tham số tương ứng: {bankCode}-{bankAccount}-compact2.png?amount={amount}&addInfo={description}
+    string qrUrl = $"https://img.vietqr.io/image/{BANK_ID}-{ACCOUNT_NO}-compact2.png?amount={amount}&addInfo={description}&accountName={ACCOUNT_NAME}";
+}
+
+<style>
+    .qr-container img {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        border: 2px solid #f0f0f0;
+    }
+
+    .qr-container img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15) !important;
+        cursor: pointer;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border: none;
+        transition: 0.3s;
+        border-radius: 12px;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4) !important;
+    }
+
+    .badge-order {
+        font-size: 0.9rem;
+        padding: 0.5em 1.2em;
+        background-color: #e9ecef;
+        color: #495057;
+        border-radius: 50px;
+        font-weight: 600;
+    }
+
+    .animate-pulse-light {
+        animation: pulse-light 2.5s infinite;
+    }
+
+    @@keyframes pulse-light {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.01); }
+        100% { transform: scale(1); }
+    }
+</style>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 text-center p-4 p-md-5" style="border-radius: 24px;">
+                
+                <h3 class="fw-bold text-primary mb-3">QUÉT MÃ QR THANH TOÁN</h3>
+                
+                @if (Model != null)
+                {
+                    <div class="mb-4">
+                        <span class="badge-order">Đơn hàng #@Model.MaDonHang</span>
+                    </div>
+                    
+                    <div class="qr-container my-4 position-relative animate-pulse-light">
+                        @* Render mã QR động từ VietQR API dựa trên thông tin đã cấu hình *@
+                        <img src="@qrUrl" 
+                             alt="Mã QR Thanh Toán VietinBank" 
+                             class="img-fluid p-3 bg-white" 
+                             style="max-width: 280px; border-radius: 20px; min-height: 280px;">
+                        
+                        <div class="mt-3 text-primary small fw-bold">
+                            <i class="fa-solid fa-qrcode me-1"></i> Tự động điền số tiền & nội dung
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border d-inline-block text-start w-100 mb-4 shadow-sm" style="background-color: #fcfcfc;">
+                        <div class="d-flex justify-content-between mb-2 border-bottom pb-2">
+                            <span class="text-muted small fw-bold text-uppercase">Số tiền:</span>
+                            <strong class="text-danger fs-5">@Model.TongTien?.ToString("N0") đ</strong>
+                        </div>
+                        <div class="d-flex justify-content-between pt-1">
+                            <span class="text-muted small fw-bold text-uppercase">Nội dung:</span>
+                            <strong class="text-dark">@description</strong>
+                        </div>
+                    </div>
+
+                    <div class="action-zone pt-2">
+                        <p class="text-muted small mb-3 italic">
+                            <i class="fa-solid fa-info-circle me-1"></i>
+                            Vui lòng nhấn nút xác nhận sau khi quét mã thành công.
+                        </p>
+                        
+                        <a asp-controller="NguoiDung" asp-action="LichSuDonHang" class="btn btn-success btn-lg w-100 fw-bold py-3 shadow-sm mb-3">
+                            <i class="fa-solid fa-check-circle me-2"></i>TÔI ĐÃ CHUYỂN KHOẢN
+                        </a>
+                        
+                        <div class="d-flex justify-content-center gap-4">
+                            <a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted small">
+                                <i class="fa-solid fa-arrow-left me-1"></i> Quay lại
+                            </a>
+                            <span class="text-muted">|</span>
+                            <a href="javascript:window.print()" class="text-decoration-none text-muted small">
+                                <i class="fa-solid fa-download me-1"></i> Lưu biên nhận
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="py-5">
+                        <i class="fa-solid fa-exclamation-triangle text-warning display-2 mb-3"></i>
+                        <h5 class="fw-bold">Lỗi truy xuất đơn hàng</h5>
+                        <p class="text-muted">Không tìm thấy thông tin cần thanh toán.</p>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-primary rounded-pill px-4 mt-2">Về trang chủ</a>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

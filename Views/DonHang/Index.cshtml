@@ -1,0 +1,65 @@
+@model IEnumerable<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.DonHang>
+
+@{
+    ViewData["Title"] = "Danh sách đơn hàng";
+}
+
+<div class="container-fluid mt-3">
+    <h1 class="text-primary">Quản lý Đơn hàng</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-success shadow-sm">
+            <i class="fa fa-plus"></i> Tạo đơn hàng mới
+        </a>
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.NgayDat)</th>
+                    <th>@Html.DisplayNameFor(model => model.TrangThai)</th>
+                    <th>@Html.DisplayNameFor(model => model.TongTien)</th>
+                    <th>Người nhận</th>
+                    <th>@Html.DisplayNameFor(model => model.SdtnguoiNhan)</th>
+                    <th>Địa chỉ giao</th>
+                    <th>Khách hàng</th>
+                    <th class="text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model) {
+                <tr>
+                    <td>@item.NgayDat?.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <span class="badge @(item.TrangThai == "Đã giao" ? "bg-success" : "bg-warning text-dark")">
+                            @Html.DisplayFor(modelItem => item.TrangThai)
+                        </span>
+                    </td>
+                    <td class="fw-bold text-danger">
+                        @item.TongTien?.ToString("N0") VNĐ
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.HoTenNguoiNhan)</td>
+                    <td>@Html.DisplayFor(modelItem => item.SdtnguoiNhan)</td>
+                    <td class="small">@Html.DisplayFor(modelItem => item.DiaChiGiaoHang)</td>
+                    <td>
+                        @* SỬA LỖI CS8602 TẠI ĐÂY: Thêm dấu ! và hiện tên khách hàng *@
+                        <i class="fa fa-user"></i> @item.MaNguoiDungNavigation!.HoTen
+                    </td>
+                    <td class="text-center">
+                        <div class="btn-group">
+                            <a asp-action="Edit" asp-route-id="@item.MaDonHang" class="btn btn-sm btn-warning">Sửa</a>
+                            <a asp-action="Details" asp-route-id="@item.MaDonHang" class="btn btn-sm btn-info text-white">Xem</a>
+                            <a asp-action="Delete" asp-route-id="@item.MaDonHang" class="btn btn-sm btn-danger">Xóa</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+}

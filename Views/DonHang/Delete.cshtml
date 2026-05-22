@@ -1,0 +1,64 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.DonHang
+
+@{
+    ViewData["Title"] = "Xóa đơn hàng";
+}
+
+<div class="container mt-4">
+    <h1 class="text-danger">Xác nhận xóa đơn hàng</h1>
+
+    <div class="alert alert-warning shadow-sm">
+        <h4 class="alert-heading"><i class="fa fa-exclamation-triangle"></i> Cảnh báo!</h4>
+        <p class="mb-0">Bạn có chắc chắn muốn xóa đơn hàng của <strong>@Model.HoTenNguoiNhan</strong> không? Hành động này sẽ không thể khôi phục dữ liệu.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Thông tin đơn hàng #@Model.MaDonHang</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NgayDat)</dt>
+                <dd class="col-sm-9">@Model.NgayDat?.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TrangThai)</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-info text-dark">@Html.DisplayFor(model => model.TrangThai)</span>
+                </dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TongTien)</dt>
+                <dd class="col-sm-9 text-danger fw-bold">
+                    @Model.TongTien?.ToString("N0") VNĐ
+                </dd>
+
+                <dt class="col-sm-3">Người nhận</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.HoTenNguoiNhan)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SdtnguoiNhan)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.SdtnguoiNhan)</dd>
+
+                <dt class="col-sm-3">Địa chỉ giao</dt>
+                <dd class="col-sm-9 small">@Html.DisplayFor(model => model.DiaChiGiaoHang)</dd>
+
+                <dt class="col-sm-3">Khách hàng đặt</dt>
+                <dd class="col-sm-9">
+                    @* SỬA LỖI CS8602 TRIỆT ĐỂ: Thêm dấu ! và hiện tên khách hàng *@
+                    <strong>@Model.MaNguoiDungNavigation!.HoTen</strong>
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light">
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="MaDonHang" />
+                <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                    <i class="fa fa-trash"></i> Xác nhận xóa
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 ms-2 shadow-sm">Quay lại danh sách</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+}

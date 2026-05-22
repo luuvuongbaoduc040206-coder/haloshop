@@ -1,0 +1,101 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.SanPham
+
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+}
+
+<div class="container-fluid py-4">
+    <h2 class="mb-4 text-primary"><i class="fa-solid fa-pen-to-square"></i> Chỉnh sửa sản phẩm</h2>
+    <hr />
+    
+    <form asp-action="Edit" enctype="multipart/form-data" class="p-4 bg-light border rounded shadow-sm">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="MaSanPham" />
+
+        <div class="form-group mb-3 p-3 bg-white border rounded">
+            <label class="control-label fw-bold">Hình ảnh sản phẩm (Chọn ảnh mới để thay thế)</label>
+            <input type="file" name="uploadHinh" class="form-control" />
+            @if (!string.IsNullOrEmpty(Model.HinhAnh))
+            {
+                <div class="mt-2">
+                    <img src="~/images/@Model.HinhAnh" width="100" class="img-thumbnail" />
+                    <span class="text-muted small"> (Ảnh hiện tại)</span>
+                </div>
+            }
+            <input type="hidden" asp-for="HinhAnh" />
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label asp-for="TenSanPham" class="control-label fw-bold"></label>
+                    <input asp-for="TenSanPham" class="form-control" />
+                    <span asp-validation-for="TenSanPham" class="text-danger"></span>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="Gia" class="control-label fw-bold"></label>
+                        <input asp-for="Gia" class="form-control" />
+                        <span asp-validation-for="Gia" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="GiaGiam" class="control-label fw-bold"></label>
+                        <input asp-for="GiaGiam" class="form-control" />
+                        <span asp-validation-for="GiaGiam" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label fw-bold">Hình ảnh sản phẩm</label>
+                    <input type="file" name="uploadHinh" class="form-control" />
+                    <input type="hidden" asp-for="HinhAnh" />
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="HinhAnh" class="control-label fw-bold"></label>
+                    <input asp-for="HinhAnh" class="form-control" />
+                    <span asp-validation-for="HinhAnh" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label asp-for="MoTaShort" class="control-label fw-bold"></label>
+                    <input asp-for="MoTaShort" class="form-control" />
+                    <span asp-validation-for="MoTaShort" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="MoTaFull" class="control-label fw-bold"></label>
+                    <textarea asp-for="MoTaFull" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="MoTaFull" class="text-danger"></span>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="HeMay" class="control-label fw-bold"></label>
+                        <input asp-for="HeMay" class="form-control" />
+                    </div>
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="TheLoai" class="control-label fw-bold"></label>
+                        <input asp-for="TheLoai" class="form-control" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="NhaSanXuat" class="control-label fw-bold"></label>
+                        <input asp-for="NhaSanXuat" class="form-control" />
+                    </div>
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="MaLoai" class="control-label fw-bold"></label>
+                        <select asp-for="MaLoai" class="form-control" asp-items="ViewBag.MaLoai"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+            <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+            <input type="submit" value="Lưu thay đổi" class="btn btn-primary px-5" />
+        </div>
+    </form> </div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

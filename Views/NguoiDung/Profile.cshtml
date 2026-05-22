@@ -1,0 +1,167 @@
+@model LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --game-primary: #6366f1;
+        --game-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    }
+    .profile-page-bg { background: #f0f2f5; min-height: 100vh; padding: 60px 0; }
+    .glass-card { background: rgba(255, 255, 255, 0.95); border-radius: 30px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1); border: 1px solid rgba(255,255,255,0.3); overflow: hidden; }
+    .profile-header { background: var(--game-gradient); padding: 60px 20px; color: white; text-align: center; }
+    .avatar-frame { width: 150px; height: 150px; padding: 5px; background: white; border-radius: 50%; display: inline-block; box-shadow: 0 10px 25px rgba(0,0,0,0.15); position: relative; }
+    .avatar-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .btn-edit-avatar { position: absolute; bottom: 8px; right: 8px; background: var(--game-primary); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid white; cursor: pointer; }
+    .input-modern { border-radius: 12px; border: 2px solid #e2e8f0; padding: 12px 15px; }
+    .input-locked { background: #f1f5f9 !important; cursor: not-allowed; }
+    .btn-update { background: var(--game-gradient); border: none; border-radius: 12px; color: white; padding: 15px; font-weight: 700; transition: 0.3s; }
+    /* CSS cho danh sách ảnh Avatar trong bảng chọn */
+    .default-avatar-item {
+        width: 100px;           /* Cố định chiều rộng */
+        height: 100px;          /* Cố định chiều cao */
+        border-radius: 50%;     /* Bo tròn 100% */
+        cursor: pointer;        /* Hiện hình bàn tay khi đưa chuột vào */
+        transition: all 0.3s ease; /* Hiệu ứng mượt mà */
+        border: 3px solid #eee; /* Viền mặc định màu xám nhạt */
+        object-fit: cover;      /* Giúp ảnh không bị méo */
+        margin: 10px;           /* Khoảng cách giữa các ảnh */
+    }
+
+    /* Hiệu ứng khi di chuột vào ảnh */
+    .default-avatar-item:hover {
+        transform: scale(1.15);      /* Phóng to nhẹ 15% */
+        border-color: #6366f1;       /* Đổi viền sang màu tím Game của Brother */
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3); /* Đổ bóng cho xịn */
+    }
+</style>
+
+<div class="profile-page-bg">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="profile-header">
+                        <h2 class="fw-bold mb-1">TRUNG TÂM CÁ NHÂN</h2>
+                        <p class="small text-uppercase opacity-75">Halo Shop Member Dashboard</p>
+                    </div>
+
+                    <div class="card-body p-5">
+                        <div class="text-center mb-5">
+                            <div class="avatar-frame">
+                                @{
+                                    string avatarSrc = string.IsNullOrEmpty(Model?.Avatar) ? "/images/default-user.png" : "/images/" + Model.Avatar;
+                                }
+                                <img src="@avatarSrc" alt="Avatar" id="mainAvatar" onerror="this.src='/images/default-user.png'" />
+                                <div class="btn-edit-avatar" data-bs-toggle="modal" data-bs-target="#avatarModal">
+                                    <i class="fa-solid fa-camera"></i>
+                                </div>
+                            </div>
+                            <h3 class="fw-bold mt-3">@(Model?.HoTen ?? "Người dùng mới")</h3>
+                            <span class="badge bg-light text-dark border">
+                                <i class="fa-solid fa-user-check me-1 text-success"></i> @(Model?.TenDangNhap ?? "N/A")
+                            </span>
+                        </div>
+                        @* --- DÁN KHU VỰC THÔNG BÁO VÀO ĐÂY --- *@
+                        <div id="notification-area">
+                            @if (TempData["Success"] != null)
+                            {
+                                <div class="alert alert-success border-0 rounded-3 mb-4 shadow-sm">
+                                    <i class="fa-solid fa-check-circle me-2"></i> @TempData["Success"]
+                                </div>
+                            }
+
+                            @if (TempData["Error"] != null)
+                            {
+                                <div class="alert alert-danger border-0 rounded-3 mb-4 shadow-sm">
+                                    <i class="fa-solid fa-triangle-exclamation me-2"></i> @TempData["Error"]
+                                </div>
+                            }
+                        </div>
+                        @* -------------------------------------- *@
+                        @if (TempData["Success"] != null) {
+                            <div class="alert alert-success border-0 rounded-3 mb-4">
+                                <i class="fa-solid fa-check-circle me-2"></i> @TempData["Success"]
+                            </div>
+                        }
+
+                        <form asp-action="UpdateProfile" method="post">
+                            <input type="hidden" name="Avatar" id="inputAvatar" value="@Model?.Avatar" />
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small text-muted">HỌ VÀ TÊN</label>
+                                    <input type="text" name="HoTen" class="form-control input-modern" value="@Model?.HoTen" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small text-muted">EMAIL (KHÓA)</label>
+                                    <input type="email" class="form-control input-modern input-locked" value="@Model?.Email" readonly />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small text-muted">SỐ ĐIỆN THOẠI</label>
+                                    <input type="text" class="form-control input-modern input-locked" value="@Model?.SoDienThoai" readonly />
+                                </div>
+                                <div class="col-md-6">
+                                <label class="form-label fw-bold small text-muted">MẬT KHẨU MỚI</label>
+                                <input type="password" name="NewPassword" id="NewPassword" class="form-control input-modern" placeholder="Để trống nếu không đổi" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small text-muted">XÁC NHẬN MẬT KHẨU</label>
+                                    <input type="password" name="ConfirmPassword" id="ConfirmPassword" class="form-control input-modern" placeholder="Nhập lại mật khẩu mới" />
+                                    <span id="passwordError" class="text-danger small" style="display:none;">Mật khẩu xác nhận không khớp!</span>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold small text-muted">ĐỊA CHỈ GIAO HÀNG</label>
+                                    <textarea name="DiaChi" class="form-control input-modern" rows="2">@Model?.DiaChi</textarea>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-update w-100">LƯU THAY ĐỔI NGAY</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="avatarModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 25px;">
+            <div class="modal-header bg-light border-0">
+                <h5 class="modal-title fw-bold">Chọn Diện Mạo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center p-4">
+                <div class="d-flex justify-content-center flex-wrap gap-3 mb-2">
+                    <img src="/images/avatar-2.png" class="default-avatar-item shadow-sm" onclick="setAvatar('avatar-2.png')">
+                    <img src="/images/avatar-3.png" class="default-avatar-item shadow-sm" onclick="setAvatar('avatar-3.png')">
+                    <img src="/images/default-user.png" class="default-avatar-item shadow-sm" onclick="setAvatar('default-user.png')" onerror="this.style.display='none'">
+                </div>
+                <p class="text-muted small mt-3">Chọn một nhân vật để làm đại diện cho tài khoản của bạn!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function setAvatar(fileName) {
+        document.getElementById('mainAvatar').src = "/images/" + fileName;
+        document.getElementById('inputAvatar').value = fileName;
+        bootstrap.Modal.getInstance(document.getElementById('avatarModal')).hide();
+    }
+    // Tự động ẩn thông báo sau 3 giây
+setTimeout(function() {
+    let alerts = document.querySelectorAll('.alert');
+    alerts.forEach(function(alert) {
+        alert.style.transition = "opacity 0.5s ease";
+        alert.style.opacity = "0";
+        setTimeout(() => alert.remove(), 500);
+    });
+}, 3000);
+</script>

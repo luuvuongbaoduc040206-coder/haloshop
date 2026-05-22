@@ -1,0 +1,58 @@
+@model IEnumerable<LuuVuongBaoDuc_DH24TIN07_BaoCao.Models.ChiTietDonHang>
+
+@{
+    ViewData["Title"] = "Danh sách chi tiết đơn hàng";
+}
+
+<div class="container-fluid mt-3">
+    <h1 class="text-primary">Quản lý Chi tiết đơn hàng</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="fa fa-plus"></i> Thêm chi tiết mới
+        </a>
+    </p>
+    
+    <table class="table table-hover table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Mã Đơn Hàng</th>
+                <th>Tên Sản Phẩm</th>
+                <th>@Html.DisplayNameFor(model => model.SoLuong)</th>
+                <th>@Html.DisplayNameFor(model => model.DonGia)</th>
+                <th>Thành tiền</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>
+                    @* Sửa lỗi CS8602 bằng dấu ! *@
+                    <strong>#@item.MaDonHangNavigation!.MaDonHang</strong>
+                </td>
+                <td>
+                    @* Hiển thị Tên sản phẩm thay vì Mã số cho dễ nhìn *@
+                    @item.MaSanPhamNavigation!.TenSanPham
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.SoLuong)</td>
+                <td>@item.DonGia?.ToString("N0") VNĐ</td>
+                <td class="fw-bold text-danger">
+                    @((item.SoLuong * item.DonGia)?.ToString("N0")) VNĐ
+                </td>
+                <td class="text-center">
+                    <div class="btn-group" role="group">
+                        <a asp-action="Edit" asp-route-id="@item.MaChiTiet" class="btn btn-sm btn-warning">Sửa</a>
+                        <a asp-action="Details" asp-route-id="@item.MaChiTiet" class="btn btn-sm btn-info text-white">Chi tiết</a>
+                        <a asp-action="Delete" asp-route-id="@item.MaChiTiet" class="btn btn-sm btn-danger">Xóa</a>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+}
